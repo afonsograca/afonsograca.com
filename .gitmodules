@@ -1,4 +1,0 @@
-[submodule "public"]
-	path = public
-	url = git@github.com:afonsograca/afonsograca.github.io.git
-	branch = master
