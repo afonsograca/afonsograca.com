@@ -4,9 +4,9 @@
     "dev": "deno run --allow-read --allow-write --allow-env --allow-sys --allow-ffi --allow-net --allow-run npm:vite dev",
     "build": "pnpm run vite build",
     "preview": "pnpm run vite preview",
-    "prepare": "pnpm run svelte-kit sync || echo ''",
+    "prepare": "deno run npm:svelte-kit sync || echo ''",
     "check": {
-      "command": "pnpm run svelte-check --tsconfig ./tsconfig.json",
+      "command": "deno run npm:svelte-check --tsconfig ./tsconfig.json",
       "dependencies": ["prepare"]
     },
     "check:watch": {
@@ -20,6 +20,7 @@
     }
   },
   "imports": {
+    "@iconify-json/iconoir": "npm:@iconify-json/iconoir@^1.2.10", // dev
     "@playwright/test": "npm:@playwright/test@^1.56.1", // dev
     "@sveltejs/adapter-auto": "npm:@sveltejs/adapter-auto@^7.0.0", // dev
     "@sveltejs/kit": "npm:@sveltejs/kit@^2.48.5", // dev
@@ -29,6 +30,7 @@
     "svelte": "npm:svelte@^5.43.10", // dev
     "svelte-check": "npm:svelte-check@^4.3.4", // dev
     "tailwindcss": "npm:tailwindcss@^4.1.17", // dev
+    "unplugin-icons": "npm:unplugin-icons@^22.5.0", // dev
     "vite": "npm:vite@^7.2.2" // dev
   },
   "fmt": {

@@ -1,34 +1,32 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
 @font-face {
-  font-family: "Josefin Sans";
-  src: url("/fonts/Josefin Sans/JosefinSans-VariableFont_wght.woff2")
-    format("woff2");
+  font-family: 'Josefin Sans';
+  src: url('/fonts/Josefin Sans/JosefinSans-VariableFont_wght.woff2') format('woff2');
   font-weight: 100 700;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Josefin Sans";
-  src: url("/fonts/Josefin Sans/JosefinSans-Italic-VariableFont_wght.woff2")
-    format("woff2");
+  font-family: 'Josefin Sans';
+  src: url('/fonts/Josefin Sans/JosefinSans-Italic-VariableFont_wght.woff2') format('woff2');
   font-weight: 100 700;
   font-style: italic;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/Satoshi/Satoshi-Variable.woff2") format("woff2");
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi/Satoshi-Variable.woff2') format('woff2');
   font-weight: 300 900;
   font-style: normal;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Satoshi";
-  src: url("/fonts/Satoshi/Satoshi-VariableItalic.woff2") format("woff2");
+  font-family: 'Satoshi';
+  src: url('/fonts/Satoshi/Satoshi-VariableItalic.woff2') format('woff2');
   font-weight: 300 900;
   font-style: italic;
   font-display: swap;
@@ -111,6 +109,6 @@
     var(--color-grey)
   );
   /* Fonts */
-  --font-josefin: "Josefin Sans", sans-serif;
-  --font-satoshi: "Satoshi", sans-serif;
+  --font-josefin: 'Josefin Sans', sans-serif;
+  --font-satoshi: 'Satoshi', sans-serif;
 }
