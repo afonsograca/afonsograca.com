@@ -1,1 +1,116 @@
-@import 'tailwindcss';
+@import "tailwindcss";
+
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("/fonts/Josefin Sans/JosefinSans-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 100 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Josefin Sans";
+  src: url("/fonts/Josefin Sans/JosefinSans-Italic-VariableFont_wght.woff2")
+    format("woff2");
+  font-weight: 100 700;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi/Satoshi-Variable.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Satoshi";
+  src: url("/fonts/Satoshi/Satoshi-VariableItalic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+@theme {
+  /* Colors */
+  --color-transparent: transparent;
+  --color-inherit: inherit;
+  --color-current: currentColor;
+
+  --color-black: oklch(0.2465 0.0171 280.08);
+  --color-black-l1: oklch(0.2867 0.0274 281.54);
+  --color-grey-d3: oklch(0.3674 0.0283 254.61);
+  --color-grey-d2: oklch(0.4165 0 0);
+  --color-grey-d1: oklch(0.5278 0 0);
+  --color-grey: oklch(0.7826 0 0);
+  --color-grey-l1: oklch(0.8699 0 0);
+  --color-grey-l2: oklch(0.931 0 0);
+  --color-white: oklch(0.9702 0 0);
+  --color-white-l1: oklch(0.9851 0 0);
+
+  --color-pink-light: oklch(0.533 0.2197 348.2);
+  --color-pink-dark: oklch(0.5884 0.2412 347.72);
+  --color-pink: light-dark(var(--color-pink-light), var(--color-pink-dark));
+
+  --color-red: oklch(0.5811 0.2088 23.72);
+
+  --color-orange-light: oklch(0.6454 0.1853 41.42);
+  --color-orange-dark: oklch(0.7536 0.163659 50.4009);
+  --color-orange: light-dark(
+    var(--color-orange-light),
+    var(--color-orange-dark)
+  );
+
+  --color-orange-burnt: oklch(0.6696 0.1396 47.35);
+
+  --color-yellow-light: oklch(0.7364 0.1508 85.7151);
+  --color-yellow-dark: oklch(0.795 0.1451 83.89);
+  --color-yellow: light-dark(
+    var(--color-yellow-light),
+    var(--color-yellow-dark)
+  );
+
+  --color-green-d1: oklch(0.7431 0.1514 133.86);
+
+  --color-green-light: oklch(0.6271 0.1699 149.21);
+  --color-green-dark: oklch(0.7545 0.1831 151.95);
+  --color-green: light-dark(var(--color-green-light), var(--color-green-dark));
+
+  --color-teal: oklch(0.6252 0.106 186.67);
+
+  --color-cyan: oklch(0.6511 0.116592 217.4426);
+  --color-cyan-l1-light: oklch(0.6089 0.1109 221.72);
+  --color-cyan-l1-dark: oklch(0.8151 0.0838 202.38);
+  --color-cyan-l1: light-dark(
+    var(--color-cyan-l1-light),
+    var(--color-cyan-l1-dark)
+  );
+
+  --color-blue: oklch(0.5092 0.1912 270.95);
+
+  --color-purple: oklch(0.5841 0.1305 287.44);
+
+  --color-slate: oklch(0.538 0.0377 215.4);
+
+  --color-background: light-dark(var(--color-white-l1), var(--color-black));
+  --color-surface: light-dark(var(--color-white), var(--color-black-l1));
+  --color-border: light-dark(var(--color-grey-l2), var(--color-grey-d3));
+  --color-foreground-primary: light-dark(
+    var(--color-black),
+    var(--color-white)
+  );
+  --color-foreground-secondary: light-dark(
+    var(--color-grey-d2),
+    var(--color-grey-l1)
+  );
+  --color-foreground-tertiary: light-dark(
+    var(--color-grey-d1),
+    var(--color-grey)
+  );
+  /* Fonts */
+  --font-josefin: "Josefin Sans", sans-serif;
+  --font-satoshi: "Satoshi", sans-serif;
+}
