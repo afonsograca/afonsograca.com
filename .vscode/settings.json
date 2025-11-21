@@ -1,5 +1,27 @@
 {
   "files.associations": {
-    "*.css": "tailwind"
+    "*.css": "tailwindcss"
+  },
+
+  "deno.enable": true,
+  "deno.unstable": ["fmt-component"],
+
+  "eslint.validate": [
+    "svelte"
+  ],
+
+  "editor.defaultFormatter": "denoland.vscode-deno",
+  "editor.codeActionsOnSave": {
+    "source.fixAll.eslint": "explicit"
+  },
+
+  "[svelte]": {
+    "editor.defaultFormatter": "denoland.vscode-deno"
+  },
+  "[typescript]": {
+    "editor.defaultFormatter": "denoland.vscode-deno"
+  },
+  "[javascript]": {
+    "editor.defaultFormatter": "vscode.typescript-language-features"
   }
 }

@@ -1,18 +1,20 @@
 {
   "nodeModulesDir": "auto",
   "tasks": {
-    "dev": "deno run --allow-read --allow-write --allow-env --allow-sys --allow-ffi --allow-net --allow-run npm:vite dev",
     "build": "pnpm run vite build",
-    "preview": "pnpm run vite preview",
-    "prepare": "deno run npm:svelte-kit sync || echo ''",
     "check": {
-      "command": "deno run npm:svelte-check --tsconfig ./tsconfig.json",
+      "command": "deno run --allow-env --allow-sys --allow-read --allow-ffi npm:svelte-check --tsconfig ./tsconfig.json",
       "dependencies": ["prepare"]
     },
     "check:watch": {
-      "command": "pnpm run svelte-check --tsconfig ./tsconfig.json --watch",
+      "command": "pnpm run --allow-env --allow-sys --allow-read --allow-ffi svelte-check --tsconfig ./tsconfig.json --watch",
       "dependencies": ["prepare"]
     },
+    "dev": "deno run --allow-read --allow-write --allow-env --allow-sys --allow-ffi --allow-net --allow-run npm:vite dev",
+    "lint": "deno lint && deno run --allow-read --allow-sys --allow-ffi --allow-env npm:eslint .",
+    "lint:fix": "deno lint --fix && deno run --allow-read --allow-sys --allow-ffi --allow-env npm:eslint --fix .",
+    "prepare": "deno run npm:svelte-kit sync || echo ''",
+    "preview": "deno run npm:vite preview",
     "test:unit": "deno test",
     "test:e2e": "pnpm run playright test",
     "test:all": {
@@ -20,16 +22,22 @@
     }
   },
   "imports": {
+    "@eslint/js": "npm:@eslint/js@^9.39.1", // dev
     "@iconify-json/iconoir": "npm:@iconify-json/iconoir@^1.2.10", // dev
     "@playwright/test": "npm:@playwright/test@^1.56.1", // dev
     "@sveltejs/adapter-auto": "npm:@sveltejs/adapter-auto@^7.0.0", // dev
     "@sveltejs/kit": "npm:@sveltejs/kit@^2.48.5", // dev
     "@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@^6.2.1", // dev
     "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.1.17", // dev
+    "eslint": "npm:eslint@^9.39.1", // dev
+    "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.13.0", // dev
+    "globals": "npm:globals@^16.5.0",
     "mdsvex": "npm:mdsvex@^0.12.6", // dev
     "svelte": "npm:svelte@^5.43.10", // dev
     "svelte-check": "npm:svelte-check@^4.3.4", // dev
+    "svelte-eslint-parser": "npm:svelte-eslint-parser@^1.4.0", // dev
     "tailwindcss": "npm:tailwindcss@^4.1.17", // dev
+    "typescript-eslint": "npm:typescript-eslint@^8.47.0", // dev
     "unplugin-icons": "npm:unplugin-icons@^22.5.0", // dev
     "vite": "npm:vite@^7.2.2" // dev
   },
@@ -57,7 +65,7 @@
   },
   "unstable": ["fmt-component"],
   "lint": {
-    "include": ["**/*.ts", "**/*.js", "**/*.svelte"],
+    "include": ["**/*.ts", "**/*.js", "**/*.mjs", "**/*.svelte"],
     "exclude": [
       "build/",
       ".svelte-kit/",
