@@ -14,6 +14,9 @@
     'transition-colors ease-in-out duration-300 [&_:not(path)]:transition-colors [&_:not(path)]:ease-ease-in-out [&_:not(path)]:duration-300',
   ]}
 >
+  <main class="relative flex-1 w-full sm:max-w-7xl xl:mx-auto flex flex-col items-stretch">
+    {@render       children?.()}
+  </main>
   <footer
     class={[
       'w-full px-4 flex flex-col justify-center-safe items-center-safe gap-y-4 pt-4 pb-8',

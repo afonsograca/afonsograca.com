@@ -3,12 +3,12 @@ import { cva, type VariantProps, } from '$lib/styles/cva'
 export const Typography = cva({
   variants: {
     type: {
-      hero: 'font-josefin text-7xl font-medium sm:text-8xl',
+      hero: 'font-josefin text-5xl font-medium sm:text-8xl tracking-tighter',
       largeTitle: '',
       title1: 'font-geist text-[20px] font-semibold',
       title2: '',
       headline: '',
-      subhead: '',
+      subhead: 'font-satoshi text-base font-normal',
       copy: ['font-satoshi', 'font-normal', 'text-sm', 'sm:text-base',],
       footnote: ['font-satoshi', 'font-normal', 'text-sm',],
       callout: ['font-satoshi', 'font-medium', 'text-sm', 'sm:text-base',],
@@ -31,10 +31,6 @@ export const Typography = cva({
     {
       type: 'largeTitle',
       class: 'font-geist text-2xl font-medium sm:text-3xl',
-    },
-    {
-      type: 'subhead',
-      class: 'font-satoshi text-base font-normal',
     },
     {
       context: 'marketing',
