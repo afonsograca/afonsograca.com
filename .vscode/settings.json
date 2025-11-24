@@ -3,6 +3,8 @@
     "*.css": "tailwindcss"
   },
 
+  "tailwindCSS.classFunctions": ["cva", "cx"],
+
   "deno.enable": true,
   "deno.unstable": ["fmt-component"],
 

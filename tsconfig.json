@@ -21,6 +21,8 @@
     "./src/**/*.svelte",
     "./src/**/*.svelte.ts",
     "./src/**/*.svelte.js",
-    "./*.config.mjs"
+    "./src/**/*.d.ts",
+    "./*.config.mjs",
+    "./*.config.mts"
   ]
 }

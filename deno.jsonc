@@ -1,20 +1,20 @@
 {
   "nodeModulesDir": "auto",
   "tasks": {
-    "build": "pnpm run vite build",
+    "build": "deno run --allow-env --allow-sys --allow-read --allow-write --allow-ffi --allow-run vite build",
     "check": {
-      "command": "deno run --allow-env --allow-sys --allow-read --allow-ffi npm:svelte-check --tsconfig ./tsconfig.json",
+      "command": "deno run --allow-env --allow-sys --allow-read --allow-ffi svelte-check --tsconfig ./tsconfig.json",
       "dependencies": ["prepare"]
     },
     "check:watch": {
       "command": "pnpm run --allow-env --allow-sys --allow-read --allow-ffi svelte-check --tsconfig ./tsconfig.json --watch",
       "dependencies": ["prepare"]
     },
-    "dev": "deno run --allow-read --allow-write --allow-env --allow-sys --allow-ffi --allow-net --allow-run npm:vite dev",
-    "lint": "deno lint && deno run --allow-read --allow-sys --allow-ffi --allow-env npm:eslint .",
-    "lint:fix": "deno lint --fix && deno run --allow-read --allow-sys --allow-ffi --allow-env npm:eslint --fix .",
-    "prepare": "deno run npm:svelte-kit sync || echo ''",
-    "preview": "deno run npm:vite preview",
+    "dev": "deno run --allow-read --allow-write --allow-env --allow-sys --allow-ffi --allow-net --allow-run vite dev",
+    "lint": "deno lint && deno run --allow-read --allow-sys --allow-ffi --allow-env eslint .",
+    "lint:fix": "deno lint --fix && deno run --allow-read --allow-sys --allow-ffi --allow-env eslint --fix .",
+    "prepare": "deno run svelte-kit sync || echo ''",
+    "preview": "deno run --allow-env --allow-sys --allow-read --allow-write --allow-ffi --allow-net --allow-run vite preview",
     "test:unit": "deno test",
     "test:e2e": "pnpm run playright test",
     "test:all": {
@@ -29,6 +29,7 @@
     "@sveltejs/kit": "npm:@sveltejs/kit@^2.48.5", // dev
     "@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@^6.2.1", // dev
     "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.1.17", // dev
+    "cva": "npm:cva@^1.0.0-beta.4",
     "eslint": "npm:eslint@^9.39.1", // dev
     "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.13.0", // dev
     "globals": "npm:globals@^16.5.0",
@@ -36,6 +37,7 @@
     "svelte": "npm:svelte@^5.43.10", // dev
     "svelte-check": "npm:svelte-check@^4.3.4", // dev
     "svelte-eslint-parser": "npm:svelte-eslint-parser@^1.4.0", // dev
+    "tailwind-merge": "npm:tailwind-merge@^3.4.0",
     "tailwindcss": "npm:tailwindcss@^4.1.17", // dev
     "typescript-eslint": "npm:typescript-eslint@^8.47.0", // dev
     "unplugin-icons": "npm:unplugin-icons@^22.5.0", // dev
