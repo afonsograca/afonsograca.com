@@ -2,7 +2,8 @@
 
 @font-face {
   font-family: 'Josefin Sans';
-  src: url('/fonts/Josefin Sans/JosefinSans-VariableFont_wght.woff2') format('woff2');
+  src: url('/fonts/Josefin Sans/JosefinSans-VariableFont_wght.woff2')
+    format('woff2');
   font-weight: 100 700;
   font-style: normal;
   font-display: swap;
@@ -10,7 +11,8 @@
 
 @font-face {
   font-family: 'Josefin Sans';
-  src: url('/fonts/Josefin Sans/JosefinSans-Italic-VariableFont_wght.woff2') format('woff2');
+  src: url('/fonts/Josefin Sans/JosefinSans-Italic-VariableFont_wght.woff2')
+    format('woff2');
   font-weight: 100 700;
   font-style: italic;
   font-display: swap;
@@ -94,6 +96,11 @@
   --color-slate: oklch(0.538 0.0377 215.4);
 
   --color-background: light-dark(var(--color-white-l1), var(--color-black));
+  --color-background-inverse: light-dark(
+    var(--color-black),
+    var(--color-white-l1)
+  );
+
   --color-surface: light-dark(var(--color-white), var(--color-black-l1));
   --color-border: light-dark(var(--color-grey-l2), var(--color-grey-d3));
   --color-foreground-primary: light-dark(
@@ -111,4 +118,65 @@
   /* Fonts */
   --font-josefin: 'Josefin Sans', sans-serif;
   --font-satoshi: 'Satoshi', sans-serif;
+
+  /* Shadows */
+  --shadow-lip: 0 1px 0 0
+    color-mix(in oklch, var(--color-black) 10%, transparent);
+  --shadow-lip-dark: 0 1px 0 0
+    color-mix(in oklch, var(--color-white-l1) 10%, transparent);
+
+  --shadow-chamfered-light: 0.0625rem 0rem 0rem 0rem
+      color-mix(in oklch, var(--color-black) 13%, transparent) inset,
+    -0.0625rem 0rem 0rem 0rem color-mix(
+        in oklch,
+        var(--color-black) 13%,
+        transparent
+      ) inset,
+    0rem -0.0625rem 0rem 0rem color-mix(
+        in oklch,
+        var(--color-black) 17%,
+        transparent
+      ) inset,
+    0rem 0.0625rem 0rem 0rem
+      color-mix(in oklch, var(--color-grey-l1) 50%, transparent) inset;
+
+  --shadow-chamfered-dark: 0.0625rem 0rem 0rem 0rem
+      color-mix(in oklch, var(--color-black) 13%, transparent) inset,
+    -0.0625rem 0rem 0rem 0rem color-mix(
+        in oklch,
+        var(--color-black) 26%,
+        transparent
+      ) inset,
+    0rem -0.0625rem 0rem 0rem color-mix(
+        in oklch,
+        var(--color-black) 34%,
+        transparent
+      ) inset,
+    0rem 0.0625rem 0rem 0rem
+      color-mix(in oklch, var(--color-grey-d3) 50%, transparent) inset;
+
+  --shadow-concave-light: -0.0625rem 0rem 0.0625rem 0rem
+      color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
+    0.0625rem 0rem 0.0625rem 0rem
+      color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
+    0rem 0.125rem 0.0625rem 0rem
+      color-mix(in oklch, var(--color-black) 20%, transparent) inset;
+
+  --shadow-concave-dark: -0.0625rem 0rem 0.0625rem 0rem
+      color-mix(in oklch, var(--color-black) 25%, transparent) inset,
+    0.0625rem 0rem 0.0625rem 0rem
+      color-mix(in oklch, var(--color-black) 25%, transparent) inset,
+    0rem 0.125rem 0.0625rem 0rem
+      color-mix(in oklch, var(--color-black) 40%, transparent) inset;
+}
+
+@custom-variant dark {
+  &:where(.scheme-dark *) {
+    @slot;
+  }
+  &:where(.scheme-light-dark *) {
+    @media (prefers-color-scheme: dark) {
+      @slot;
+    }
+  }
 }
