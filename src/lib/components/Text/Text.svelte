@@ -18,6 +18,7 @@
     if (type === 'headline') return 'h4'
     if (type === 'subhead') return 'h5'
     if (type === 'footnote') return 'h6'
+    if (type === 'navigation') return 'span'
     else return 'p'
   }
 </script>

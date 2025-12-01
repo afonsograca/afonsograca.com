@@ -5,9 +5,9 @@ export const Typography = cva({
     type: {
       hero: 'font-josefin text-5xl font-medium sm:text-8xl tracking-tighter',
       largeTitle: '',
-      title1: 'font-geist text-[20px] font-semibold',
+      title1: 'font-josefin text-[20px] font-semibold',
       title2: '',
-      headline: '',
+      headline: 'font-josefin text-[14px] font-semibold',
       subhead: 'font-satoshi text-base font-normal',
       copy: ['font-satoshi', 'font-normal', 'text-sm', 'sm:text-base',],
       footnote: ['font-satoshi', 'font-normal', 'text-sm',],
@@ -17,6 +17,7 @@ export const Typography = cva({
       body: 'font-satoshi text-[13px] font-normal',
       caption1: '',
       caption2: 'font-satoshi text-[11px] font-normal',
+      navigation: 'font-josefin text-[20px] font-semibold leading-none translate-y-0.5',
     },
     color: {
       primary: 'text-foreground-primary',
