@@ -1,7 +1,4 @@
-<script lang="ts">
-  import NavBarItem from '$lib/components/NavBar/NavBarItem.svelte'
-  import Logo from '~icons/assets/logo'
-
+<script module lang="ts">
   const items = [
     {
       destination: '/work',
@@ -17,17 +14,26 @@
     },
   ]
 </script>
+<script lang="ts">
+  import AnimatedMenu from '$lib/assets/AnimatedMenu.svelte'
+
+  import Button from '$lib/components/Button/Button.svelte'
+  import NavBarItem from '$lib/components/NavBar/NavBarItem.svelte'
+  import Logo from '~icons/assets/logo'
+
+  let mobileMenuOpen = $state(false,)
+</script>
 
 <nav
   class={[
-    'sticky top-0 z-50 w-full flex flex-row justify-center-safe items-center-safe ',
-    'sm:*:flex-1 sm:top-4 sm:mt-8 sm:py-4 sm:px-4 sm:first:mr-auto sm:last:ml-auto ',
+    'sticky top-0 z-50 w-full py-4 flex flex-row justify-center-safe items-center-safe ',
+    'sm:*:flex-1 sm:top-4 sm:mt-8 sm:px-4 sm:first:mr-auto sm:last:ml-auto ',
   ]}
 >
   <div class="mr-auto">
-    <a href="/">
-      <Logo class="size-12"></Logo>
-    </a>
+    <Button variant="headless">
+      <Logo></Logo>
+    </Button>
   </div>
   <div>
     <div class="hidden sm:flex flex-row gap-4 justify-around items-center-safe flex-nowrap">
@@ -37,6 +43,10 @@
     </div>
   </div>
   <div class="ml-auto">
-    <div class="block sm:hidden"></div>
+    <div class="block sm:hidden">
+      <Button variant="headless" onclick={() => mobileMenuOpen = !mobileMenuOpen} ariaExpanded={mobileMenuOpen}>
+        <AnimatedMenu bind:open={mobileMenuOpen} class="size-8"></AnimatedMenu>
+      </Button>
+    </div>
   </div>
 </nav>
