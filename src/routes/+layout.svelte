@@ -36,13 +36,13 @@
     </div>
     <Text type="footnote" class="sm:text-center">&copy; 2014-{currentDate.getFullYear()} Afonso Graça</Text>
     <div class="flex flex-row gap-2 justify-center-safe sm:justify-end-safe sm:ml-auto">
-      <Link destination="https://www.linkedin.com/in/afonsograca/" openInNewTab>
+      <Link href="https://www.linkedin.com/in/afonsograca/" openInNewTab>
         <Linkedin class="size-5"></Linkedin>
       </Link>
-      <Link destination="https://github.com/afonsograca" openInNewTab>
+      <Link href="https://github.com/afonsograca" openInNewTab>
         <Github class="size-5"></Github>
       </Link>
-      <Link destination="https://x.com/AfonsoGraca" openInNewTab>
+      <Link href="https://x.com/AfonsoGraca" openInNewTab>
         <Twitter class="size-5"></Twitter>
       </Link>
     </div>

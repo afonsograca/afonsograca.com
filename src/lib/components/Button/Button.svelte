@@ -7,6 +7,12 @@
     },
   }
 
+  const textType = (variant?: string, size?: string,): TypographyProps['type'] => {
+    if (variant === 'navigation') return 'navigation'
+    if (size === 'large') return 'buttonLarge'
+    return 'button'
+  }
+
   const style = cva(
     {
       base: 'relative active:not-disabled:translate-y-px cursor-pointer  disabled:cursor-auto',
@@ -38,6 +44,13 @@
             'bg-button-success text-white-l1 shadow-colored-button hover:not-disabled:bg-button-success-hover active:not-disabled:bg-button-success-active active:not-disabled:shadow-colored-button-active disabled:bg-button-success-disabled',
           destructive:
             'bg-button-destructive text-white-l1 shadow-colored-button hover:not-disabled:bg-button-destructive-hover active:not-disabled:bg-button-destructive-active active:not-disabled:shadow-colored-button-active disabled:bg-button-destructive-disabled',
+          navigation: [
+            'sm:px-6 py-2 relative text-center',
+            "sm:hover:before:content-[''] sm:hover:before:absolute sm:hover:before:pointer-events-none sm:hover:before:inset-0 sm:hover:before:rounded-full sm:hover:before:shadow-chamfered-light dark:sm:hover:before:shadow-chamfered-dark sm:hover:before:mix-blend-luminosity",
+            "sm:active:bg-surface sm:active:before:content-[''] sm:active:before:absolute sm:active:before:pointer-events-none sm:active:before:inset-0 sm:active:before:rounded-full sm:active:before:shadow-concave-light dark:sm:active:before:shadow-concave-dark sm:active:before:mix-blend-luminosity sm:active:before:z-10",
+            'sm:aria-[current=page]:bg-border sm:aria-[current=page]:rounded-full',
+            "sm:aria-[current=page]:before:content-[''] sm:aria-[current=page]:before:absolute sm:aria-[current=page]:before:pointer-events-none sm:aria-[current=page]:before:inset-0 sm:aria-[current=page]:before:rounded-full sm:aria-[current=page]:before:shadow-concave-light dark:sm:aria-[current=page]:before:shadow-concave-dark sm:aria-[current=page]:before:mix-blend-luminosity sm:aria-[current=page]:before:z-10",
+          ],
         },
       },
       compoundVariants: [
@@ -148,16 +161,21 @@
     loadingTooltip?: string | undefined
     openInNewTab?: boolean
     ariaExpanded?: boolean
+    ariaCurrent?: boolean | 'page' | 'step' | 'location' | 'date' | 'time' | null
   }
 
   interface ButtonProps
-    extends BaseProps, Partial<Omit<HTMLButtonElement, 'children' | 'onclick' | 'title' | 'ariaExpanded'>>
+    extends
+      BaseProps,
+      Partial<Omit<HTMLButtonElement, 'children' | 'onclick' | 'title' | 'ariaExpanded' | 'ariaCurrent'>>
   {
     href?: never
     download?: never
   }
-  interface LinkProps
-    extends BaseProps, Partial<Omit<HTMLAnchorElement, 'children' | 'onclick' | 'type' | 'title' | 'ariaExpanded'>>
+  export interface LinkProps
+    extends
+      BaseProps,
+      Partial<Omit<HTMLAnchorElement, 'children' | 'onclick' | 'type' | 'title' | 'ariaExpanded' | 'ariaCurrent'>>
   {
     type?: never
   }
@@ -167,6 +185,7 @@
   import ProgressIndicator from '$lib/components/ProgressIndicator/ProgressIndicator.svelte'
   import Text from '$lib/components/Text/Text.svelte'
   import { cva, cx, type VariantProps, } from '$lib/styles/cva'
+  import type { TypographyProps, } from '$lib/styles/Typography'
   import type { Component, Snippet, } from 'svelte'
   import type { SvelteHTMLElements, } from 'svelte/elements'
 
@@ -186,6 +205,7 @@
     loadingTooltip = undefined,
     openInNewTab = false,
     ariaExpanded = undefined,
+    ariaCurrent = undefined,
     ...props
   }: Props = $props()
 
@@ -215,6 +235,7 @@
   title={tooltip}
   {...target}
   aria-expanded={ariaExpanded}
+  aria-current={ariaCurrent}
 >
   {#if     Icon}
     <DisplayIcon class="pointer-events-none size-5" tooltip={loadingTooltip}></DisplayIcon>
@@ -233,9 +254,8 @@
         <LeftIcon class={iconStyling({ position: 'left', size, },)}></LeftIcon>
       {/if}
       <Text
-        type={size === 'large' ? 'largeButton' : 'button'}
+        type={textType(variant, size,)}
         color="unstyled"
-        class=""
       >
         {@render         props.children?.()}
       </Text>

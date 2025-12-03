@@ -12,14 +12,24 @@
 
   const htmlElement = () => {
     if (inline) return 'span'
-    if (type && ['logo', 'hero', 'largeTitle',].includes(type,)) return 'h1'
+    if (type && ['hero', 'largeTitle',].includes(type,)) return 'h1'
     if (type === 'title1') return 'h2'
     if (type === 'title2') return 'h3'
-    if (type === 'headline') return 'h4'
+    if (type === 'title3') return 'h4'
+    if (type === 'headline') return 'h6'
+
+    if (type && ['lead', 'bodyLarge', 'body', 'bodySmall',].includes(type,)) return 'p'
     if (type === 'subhead') return 'h5'
-    if (type === 'footnote') return 'h6'
-    if (type === 'navigation') return 'span'
-    else return 'p'
+    if (type === 'callout') return 'p'
+
+    if (type === 'footnote') return 'small'
+    if (type && ['caption', 'captionEmphasis',].includes(type,)) return 'figcaption'
+    if (type === 'legal') return 'small'
+
+    if (type && ['button', 'buttonLarge', 'navigation',].includes(type,)) return 'span'
+    if (type === 'label') return 'label'
+
+    return 'p'
   }
 </script>
 

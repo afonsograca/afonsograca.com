@@ -3,21 +3,29 @@ import { cva, type VariantProps, } from '$lib/styles/cva'
 export const Typography = cva({
   variants: {
     type: {
-      hero: 'font-josefin text-5xl font-medium sm:text-8xl tracking-tighter',
-      largeTitle: '',
-      title1: 'font-josefin text-[20px] font-semibold',
-      title2: '',
-      headline: 'font-josefin text-[14px] font-semibold',
-      subhead: 'font-satoshi text-base font-normal',
-      copy: ['font-satoshi', 'font-normal', 'text-sm', 'sm:text-base',],
-      footnote: ['font-satoshi', 'font-normal', 'text-sm',],
-      callout: ['font-satoshi', 'font-medium', 'text-sm', 'sm:text-base',],
-      button: '',
-      largeButton: 'font-satoshi text-[13px] font-medium',
-      body: 'font-satoshi text-[13px] font-normal',
-      caption1: '',
-      caption2: 'font-satoshi text-[11px] font-normal',
-      navigation: 'font-josefin text-[20px] font-semibold leading-none translate-y-0.5',
+      hero: 'font-josefin text-[48px] font-medium sm:text-[72px] lg:text-[96px] tracking-tighter leading-none',
+      largeTitle: 'font-josefin text-[30px] sm:text-[38px] font-normal tracking-[-0.01rem] leading-tight',
+      title1: 'font-josefin text-[20px] sm:text-[24px] font-semibold leading-tight',
+      title2: 'font-josefin text-[18px] sm:text-[20px] font-semibold leading-snug',
+      title3: 'font-josefin text-[16px] font-semibold leading-snug',
+      headline: 'font-josefin text-[14px] font-bold uppercase tracking-widest leading-tight',
+
+      lead: 'font-satoshi text-[20px] font-normal leading-relaxed',
+      bodyLarge: 'font-satoshi text-[18px] font-normal leading-relaxed',
+      body: 'font-satoshi text-[16px] font-normal leading-relaxed',
+      bodySmall: 'font-satoshi text-[14px] font-normal leading-relaxed',
+      subhead: 'font-satoshi text-[16px] font-medium leading-snug',
+      callout: 'font-satoshi text-[16px] font-semibold leading-snug',
+
+      footnote: 'font-satoshi text-[14px] sm:text-[16px] font-normal leading-normal',
+      caption: 'font-satoshi text-[13px] sm:text-[12px] font-normal leading-normal',
+      captionEmphasis: 'font-satoshi text-[13px] sm:text-[12px] font-medium leading-normal',
+      legal: 'font-satoshi text-[11px] font-normal leading-tight',
+
+      button: 'font-satoshi text-[14px] font-medium leading-none',
+      buttonLarge: 'font-satoshi text-[16px] font-medium leading-none',
+      navigation: 'font-josefin text-[36px] sm:text-[20px] font-semibold leading-none translate-y-0.5',
+      label: 'font-satoshi text-[12px] font-medium leading-tight uppercase tracking-wide',
     },
     color: {
       primary: 'text-foreground-primary',
@@ -28,47 +36,6 @@ export const Typography = cva({
       tertiary: 'text-foreground-tertiary',
     },
   },
-  compoundVariants: [
-    {
-      type: 'largeTitle',
-      class: 'font-geist text-2xl font-medium sm:text-3xl',
-    },
-    {
-      context: 'marketing',
-      type: 'button',
-      class: 'font-satoshi text-sm font-medium sm:text-base',
-    },
-    {
-      context: 'app',
-      type: 'largeTitle',
-      class: 'font-geist text-[30px] font-normal tracking-[-0.01rem]',
-    },
-    {
-      context: 'app',
-      type: 'title2',
-      class: 'font-geist text-[14px] font-semibold',
-    },
-    {
-      context: 'app',
-      type: 'caption1',
-      class: 'font-satoshi text-[12px] font-normal',
-    },
-    {
-      context: 'app',
-      type: 'headline',
-      class: 'font-geist text-[14px] font-semibold',
-    },
-    {
-      context: 'app',
-      type: 'subhead',
-      class: 'font-satoshi text-[13px] font-semibold',
-    },
-    {
-      context: 'app',
-      type: 'button',
-      class: 'font-satoshi text-[12px] font-medium',
-    },
-  ],
 },)
 
 export type TypographyProps = VariantProps<typeof Typography>
