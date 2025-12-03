@@ -31,7 +31,7 @@
   ]}
 >
   <div class="mr-auto">
-    <Button variant="headless">
+    <Button variant="headless" href="/">
       <Logo></Logo>
     </Button>
   </div>

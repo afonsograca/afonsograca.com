@@ -225,7 +225,10 @@
         tooltip={loadingTooltip}
       />
     {/if}
-    <div class="flex flex-row items-center justify-center-safe gap-0.5" class:invisible={loading}>
+    <div
+      class={variant !== 'headless' ? 'flex flex-row items-center justify-center-safe gap-0.5' : ''}
+      class:invisible={loading}
+    >
       {#if       LeftIcon}
         <LeftIcon class={iconStyling({ position: 'left', size, },)}></LeftIcon>
       {/if}

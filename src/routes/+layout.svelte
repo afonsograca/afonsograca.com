@@ -26,16 +26,16 @@
   </main>
   <footer
     class={[
-      'w-full px-4 flex flex-col justify-center-safe items-center-safe gap-y-4 pt-4 pb-8',
-      'sm:flex-row sm:pt-9 sm:pb-16 sm:first:mr-auto sm:last:ml-auto sm:*:flex-1',
+      'w-full px-4 flex flex-row flex-wrap justify-between items-center-safe gap-y-4 pt-4 pb-8',
+      'sm:flex-nowrap sm:justify-center-safe sm:pt-9 sm:pb-16 sm:*:flex-1',
       '2xl:px-0',
     ]}
   >
-    <div class="flex">
+    <div class="flex justify-center-safe sm:justify-start sm:mr-auto basis-full sm:basis-auto">
       <ThemeToggle />
     </div>
     <Text type="footnote" class="sm:text-center">&copy; 2014-{currentDate.getFullYear()} Afonso Graça</Text>
-    <div class="flex flex-row gap-2 justify-center-safe sm:justify-end-safe">
+    <div class="flex flex-row gap-2 justify-center-safe sm:justify-end-safe sm:ml-auto">
       <Link destination="https://www.linkedin.com/in/afonsograca/" openInNewTab>
         <Linkedin class="size-5"></Linkedin>
       </Link>
