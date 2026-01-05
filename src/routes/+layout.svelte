@@ -21,7 +21,7 @@
   ]}
 >
   <NavBar />
-  <main class="relative flex-1 w-full flex flex-col items-stretch pt-[15dvh]">
+  <main class="relative flex-1 w-full flex flex-col items-stretch pt-[10dvh]">
     {@render       children?.()}
   </main>
   <footer
@@ -48,3 +48,5 @@
     </div>
   </footer>
 </div>
+
+<!-- <div class="block h-px bg-black w-full absolute inset-0 top-[50dvh]"></div> -->

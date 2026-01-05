@@ -19,7 +19,7 @@
       variants: {
         ...buttonSizes,
         inline: {
-          true: '',
+          true: 'inline-block align-middle',
           false: '',
         },
         iconOnly: {
@@ -32,12 +32,20 @@
         },
         variant: {
           headless: null,
-          primary:
-            'bg-button-primary bg-linear-to-t from-white-l2/15 to-35% text-white-l1 shadow-colored-button  hover:not-disabled:bg-button-primary-hover active:not-disabled:bg-button-primary-active enabled:active:shadow-colored-button-active disabled:bg-button-primary-disabled',
+          primary: [
+            'bg-black bg-linear-to-t from-white-l2/15 to-35% text-white shadow-colored-button',
+            'hover:not-disabled:bg-button-primary-hover',
+            'active:not-disabled:bg-button-primary-active active:enabled:shadow-colored-button-active',
+            'disabled:bg-button-primary-disabled',
+          ],
           secondary:
             'bg-button-secondary text-button-primary shadow-secondary-button hover:not-disabled:bg-button-secondary-hover hover:not-disabled:shadow-secondary-button-hover active:not-disabled:bg-button-secondary-active active:not-disabled:shadow-secondary-button-active disabled:text-button-primary-disabled disabled:shadow-button-primary-disabled',
-          tertiary:
-            'bg-button-tertiary text-button-primary hover:not-disabled:bg-button-tertiary-hover active:not-disabled:bg-button-tertiary-active active:not-disabled:shadow-secondary-button-active  disabled:text-button-primary-disabled',
+          tertiary: [
+            'bg-transparent text-button-tertiary',
+            'hover:not-disabled:text-button-tertiary-hover',
+            'active:not-disabled:text-button-tertiary-active',
+            'disabled:text-button-tertiary-disabled',
+          ],
           'tertiary-dark':
             'bg-button-tertiary text-button-primary hover:not-disabled:bg-button-tertiary-hover/10 active:not-disabled:bg-button-tertiary-active/15 active:not-disabled:shadow-secondary-button-active  disabled:text-button-primary-disabled',
           success:
@@ -45,7 +53,8 @@
           destructive:
             'bg-button-destructive text-white-l1 shadow-colored-button hover:not-disabled:bg-button-destructive-hover active:not-disabled:bg-button-destructive-active active:not-disabled:shadow-colored-button-active disabled:bg-button-destructive-disabled',
           navigation: [
-            'sm:px-6 py-2 relative text-center',
+            'sm:px-6 py-2 relative text-center sm:rounded-full',
+            'sm:hover:bg-border/50 sm:hover:rounded-full',
             "sm:hover:before:content-[''] sm:hover:before:absolute sm:hover:before:pointer-events-none sm:hover:before:inset-0 sm:hover:before:rounded-full sm:hover:before:shadow-chamfered-light dark:sm:hover:before:shadow-chamfered-dark sm:hover:before:mix-blend-luminosity",
             "sm:active:bg-surface sm:active:before:content-[''] sm:active:before:absolute sm:active:before:pointer-events-none sm:active:before:inset-0 sm:active:before:rounded-full sm:active:before:shadow-concave-light dark:sm:active:before:shadow-concave-dark sm:active:before:mix-blend-luminosity sm:active:before:z-10",
             'sm:aria-[current=page]:bg-border sm:aria-[current=page]:rounded-full',
@@ -56,18 +65,21 @@
       compoundVariants: [
         {
           iconOnly: false,
+          inline: false,
           size: 'small',
           variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
           class: 'px-[8px] py-[4px]',
         },
         {
           iconOnly: false,
+          inline: false,
           size: ['medium', 'large',],
           variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
           class: 'px-[12px] py-[6px]',
         },
         {
           iconOnly: true,
+          inline: false,
           size: 'small',
           variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
           class: 'p-[2px]',
@@ -75,6 +87,7 @@
         {
           iconOnly: true,
           size: 'medium',
+          inline: false,
           variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
           class: 'p-[4px]',
         },
@@ -86,18 +99,24 @@
         },
         {
           inline: true,
-          iconOnly: false,
-          size: 'small',
-          variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
-          class: 'mx-[-8px]',
+          variant: 'tertiary',
+          class:
+            'active:not-disabled:shadow-tertiary-inline-button-active-light dark:active:not-disabled:shadow-tertiary-inline-button-active-dark',
         },
-        {
-          inline: true,
-          iconOnly: false,
-          size: ['medium', 'large',],
-          variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
-          class: 'mx-[-12px]',
-        },
+        // {
+        //   inline: true,
+        //   iconOnly: false,
+        //   size: 'small',
+        //   variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
+        //   class: 'mx-[-8px]',
+        // },
+        // {
+        //   inline: true,
+        //   iconOnly: false,
+        //   size: ['medium', 'large',],
+        //   variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
+        //   class: 'mx-[-12px]',
+        // },
       ],
       defaultVariants: {
         size: 'medium',
@@ -115,31 +134,57 @@
         left: '',
         right: '',
       },
+      inline: {
+        true: 'translate-y-[0.15em]',
+        false: '',
+      },
     },
     compoundVariants: [
       {
         position: 'left',
+        inline: false,
         size: 'small',
         class: 'ml-[-4px]',
       },
       {
         position: 'left',
+        inline: false,
         size: ['medium', 'large',],
         class: 'ml-[-6px]',
       },
       {
         position: 'right',
+        inline: false,
         size: 'small',
         class: 'mr-[-4px]',
       },
       {
         position: 'right',
+        inline: false,
         size: ['medium', 'large',],
         class: 'mr-[-6px]',
       },
     ],
     defaultVariants: {
       size: 'medium',
+      inline: false,
+    },
+  },)
+
+  const contentsStyle = cva({
+    variants: {
+      style: {
+        default: 'flex-row gap-0.5',
+        headless: '',
+      },
+      display: {
+        inline: 'inline-flex items-end-safe',
+        flex: 'flex items-center justify-center-safe',
+      },
+      defaultVariants: {
+        style: 'default',
+        display: 'flex',
+      },
     },
   },)
 
@@ -210,6 +255,7 @@
   }: Props = $props()
 
   const element = props.href ? 'a' : 'button'
+  const contentsElement = $derived(inline ? 'span' : 'div',)
   const role = props.role ?? (props.href ? 'link' : 'button')
   const htmlProps = props as unknown as SvelteHTMLElements[typeof element]
   let DisplayIcon = $derived(loading ? ProgressIndicator : Icon,)
@@ -246,12 +292,16 @@
         tooltip={loadingTooltip}
       />
     {/if}
-    <div
-      class={variant !== 'headless' ? 'flex flex-row items-center justify-center-safe gap-0.5' : ''}
+    <svelte:element
+      this={contentsElement}
+      class={contentsStyle({
+        style: variant !== 'headless' ? 'default' : 'headless',
+        display: inline ? 'inline' : 'flex',
+      },)}
       class:invisible={loading}
     >
       {#if       LeftIcon}
-        <LeftIcon class={iconStyling({ position: 'left', size, },)}></LeftIcon>
+        <LeftIcon class={iconStyling({ position: 'left', size, inline, },)}></LeftIcon>
       {/if}
       <Text
         type={textType(variant, size,)}
@@ -260,8 +310,8 @@
         {@render         props.children?.()}
       </Text>
       {#if       RightIcon}
-        <RightIcon class={iconStyling({ position: 'right', size, },)}></RightIcon>
+        <RightIcon class={iconStyling({ position: 'right', size, inline, },)}></RightIcon>
       {/if}
-    </div>
+    </svelte:element>
   {/if}
 </svelte:element>

@@ -35,6 +35,7 @@
     "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.13.1", // dev
     "globals": "npm:globals@^16.5.0",
     "mdsvex": "npm:mdsvex@^0.12.6", // dev
+    "resend": "npm:resend@^6.6.0",
     "svelte": "npm:svelte@^5.46.1", // dev
     "svelte-check": "npm:svelte-check@^4.3.5", // dev
     "svelte-eslint-parser": "npm:svelte-eslint-parser@^1.4.1", // dev

@@ -17,5 +17,8 @@
   aria-live="polite"
   aria-label={tooltip}
 >
-  <ProgressIndicator class="size-full animate-spin fill-current" aria-hidden="true"></ProgressIndicator>
+  <ProgressIndicator
+    class="size-full animate-spin fill-current [animation-duration:2s]"
+    aria-hidden="true"
+  ></ProgressIndicator>
 </div>

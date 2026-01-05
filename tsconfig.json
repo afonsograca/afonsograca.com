@@ -23,6 +23,7 @@
     "./src/**/*.svelte.js",
     "./src/**/*.d.ts",
     "./*.config.mjs",
-    "./*.config.mts"
+    "./*.config.mts",
+    "src/lib/styles/Typography.ts"
   ]
 }
