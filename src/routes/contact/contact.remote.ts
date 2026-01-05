@@ -1,7 +1,7 @@
 import { form, } from '$app/server'
-import { RESEND_API_KEY, RESEND_FROM_EMAIL, RESEND_TO_ALIAS, } from '$env/static/private'
+import { env, } from '$env/dynamic/private'
+import { sendMessageSchema, } from '$lib/schemas/contact.ts'
 import { Resend, } from 'resend'
-import { sendMessageSchema, } from './+page.svelte'
 
 export const sendMessage = form(sendMessageSchema, async (data,) => {
   try {
@@ -29,11 +29,15 @@ const escapeHtml = (str: string,) =>
     .replace(/\n/g, '<br>',)
 
 const sendEmail = async (name: string, email: string, message: string,) => {
-  const resend = new Resend(RESEND_API_KEY,)
+  if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !env.RESEND_TO_ALIAS) {
+    throw new Error('Missing required environment variables',)
+  }
+
+  const resend = new Resend(env.RESEND_API_KEY,)
 
   const result = await resend.emails.send({
-    from: `afonsograca.com <${RESEND_FROM_EMAIL}>`,
-    to: RESEND_TO_ALIAS,
+    from: `afonsograca.com <${env.RESEND_FROM_EMAIL}>`,
+    to: env.RESEND_TO_ALIAS,
     replyTo: email,
     subject: 'New message from afonsograca.com',
     html: `

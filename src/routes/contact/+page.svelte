@@ -1,18 +1,10 @@
-<script module lang="ts">
-  export const sendMessageSchema = type({
-    name: NonEmptyString,
-    email: type.keywords.string.email,
-    message: NonEmptyString,
-  },).onUndeclaredKey('reject',)
-</script>
 <script lang="ts">
   import Button from '$lib/components/Button/Button.svelte'
   import Card from '$lib/components/Card/Card.svelte'
   import Text from '$lib/components/Text/Text.svelte'
   import TextField from '$lib/components/TextField/TextField.svelte'
-  import { NonEmptyString, } from '$lib/utils/arktype'
+  import { sendMessageSchema, } from '$lib/schemas/contact.ts'
   import { bindableValue, } from '$lib/utils/remoteForms'
-  import { type, } from 'arktype'
   import Checkmark from '~icons/iconoir/check-circle'
   import Linkedin from '~icons/iconoir/linkedin'
   import Send from '~icons/iconoir/send-diagonal'

@@ -1,3 +1,4 @@
+import deno from '@deno/vite-plugin'
 import { sveltekit, } from '@sveltejs/kit/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { FileSystemIconLoader, } from 'unplugin-icons/loaders'
@@ -7,6 +8,7 @@ import { defineConfig, } from 'vite'
 export default defineConfig({
   cacheDir: 'node_modules/.vite',
   plugins: [
+    deno(),
     tailwindcss(),
     sveltekit(),
     Icons({
