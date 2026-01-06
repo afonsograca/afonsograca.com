@@ -1,0 +1,11 @@
+fly.toml
+node_modules
+.svelte-kit
+.git
+.gitignore
+.vscode
+.zed
+.deno-deploy
+README.md
+.env*
+*.log

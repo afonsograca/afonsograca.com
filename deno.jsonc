@@ -22,11 +22,11 @@
     }
   },
   "imports": {
-    "@deno/svelte-adapter": "npm:@deno/svelte-adapter@^0.1.0", // dev
     "@deno/vite-plugin": "npm:@deno/vite-plugin@^1.0.6",
     "@eslint/js": "npm:@eslint/js@^9.39.2", // dev
     "@iconify-json/iconoir": "npm:@iconify-json/iconoir@^1.2.10", // dev
     "@playwright/test": "npm:@playwright/test@^1.57.0", // dev
+    "@sveltejs/adapter-node": "npm:@sveltejs/adapter-node@^5.4.0",
     "@sveltejs/kit": "npm:@sveltejs/kit@^2.49.2", // dev
     "@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@^6.2.1", // dev
     "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.1.18", // dev
