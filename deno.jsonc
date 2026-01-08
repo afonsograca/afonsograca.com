@@ -27,24 +27,23 @@
     "@iconify-json/iconoir": "npm:@iconify-json/iconoir@^1.2.10", // dev
     "@playwright/test": "npm:@playwright/test@^1.57.0", // dev
     "@sveltejs/adapter-node": "npm:@sveltejs/adapter-node@^5.4.0",
-    "@sveltejs/kit": "npm:@sveltejs/kit@^2.49.2", // dev
-    "@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@^6.2.1", // dev
+    "@sveltejs/kit": "npm:@sveltejs/kit@^2.49.3", // dev
+    "@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@^6.2.3", // dev
     "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.1.18", // dev
     "arktype": "npm:arktype@^2.1.29",
     "cva": "npm:cva@^1.0.0-beta.4",
     "eslint": "npm:eslint@^9.39.2", // dev
-    "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.13.1", // dev
+    "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.14.0", // dev
     "globals": "npm:globals@^16.5.0",
-    "mdsvex": "npm:mdsvex@^0.12.6", // dev
     "resend": "npm:resend@^6.6.0",
     "svelte": "npm:svelte@^5.46.1", // dev
     "svelte-check": "npm:svelte-check@^4.3.5", // dev
     "svelte-eslint-parser": "npm:svelte-eslint-parser@^1.4.1", // dev
     "tailwind-merge": "npm:tailwind-merge@^3.4.0",
     "tailwindcss": "npm:tailwindcss@^4.1.18", // dev
-    "typescript-eslint": "npm:typescript-eslint@^8.51.0", // dev
+    "typescript-eslint": "npm:typescript-eslint@^8.52.0", // dev
     "unplugin-icons": "npm:unplugin-icons@^22.5.0", // dev
-    "vite": "npm:vite@^7.3.0" // dev
+    "vite": "npm:vite@^7.3.1" // dev
   },
   "fmt": {
     "bracePosition": "sameLineUnlessHanging",

@@ -19,8 +19,12 @@
       variants: {
         ...buttonSizes,
         inline: {
-          true: 'inline-block align-middle',
+          true: 'inline-block',
           false: '',
+        },
+        hasAdjacentIcon: {
+          true: null,
+          false: null,
         },
         iconOnly: {
           true: '',
@@ -41,10 +45,8 @@
           secondary:
             'bg-button-secondary text-button-primary shadow-secondary-button hover:not-disabled:bg-button-secondary-hover hover:not-disabled:shadow-secondary-button-hover active:not-disabled:bg-button-secondary-active active:not-disabled:shadow-secondary-button-active disabled:text-button-primary-disabled disabled:shadow-button-primary-disabled',
           tertiary: [
-            'bg-transparent text-button-tertiary',
-            'hover:not-disabled:text-button-tertiary-hover',
-            'active:not-disabled:text-button-tertiary-active',
-            'disabled:text-button-tertiary-disabled',
+            'bg-transparent',
+            'active:not-disabled:shadow-tertiary-inline-button-active-light dark:active:not-disabled:shadow-tertiary-inline-button-active-dark',
           ],
           'tertiary-dark':
             'bg-button-tertiary text-button-primary hover:not-disabled:bg-button-tertiary-hover/10 active:not-disabled:bg-button-tertiary-active/15 active:not-disabled:shadow-secondary-button-active  disabled:text-button-primary-disabled',
@@ -98,10 +100,34 @@
           class: 'p-[6px]',
         },
         {
+          inline: false,
+          variant: 'tertiary',
+          class: [
+            'bg-transparent text-foreground-primary',
+            'hover:not-disabled:bg-grey-l2 dark:hover:not-disabled:bg-grey-d3',
+            'active:not-disabled:bg-grey-l1 dark:active:not-disabled:bg-black-l1',
+            'disabled:text-grey',
+          ],
+        },
+        {
           inline: true,
           variant: 'tertiary',
-          class:
-            'active:not-disabled:shadow-tertiary-inline-button-active-light dark:active:not-disabled:shadow-tertiary-inline-button-active-dark',
+          class: [
+            'text-button-tertiary',
+            'hover:not-disabled:text-button-tertiary-hover',
+            'active:not-disabled:text-button-tertiary-active',
+            'disabled:text-button-tertiary-disabled',
+          ],
+        },
+        {
+          inline: true,
+          hasAdjacentIcon: true,
+          class: 'align-middle',
+        },
+        {
+          inline: true,
+          hasAdjacentIcon: false,
+          class: 'align-baseline',
         },
         // {
         //   inline: true,
@@ -123,6 +149,7 @@
         iconOnly: false,
         inline: false,
         rounded: 'default',
+        hasAdjacentIcon: false,
       },
     },
   )
@@ -178,12 +205,17 @@
         headless: '',
       },
       display: {
-        inline: 'inline-flex items-end-safe',
+        inline: 'inline-flex',
         flex: 'flex items-center justify-center-safe',
+      },
+      hasAdjacentIcon: {
+        true: 'items-end-safe',
+        false: 'items-baseline',
       },
       defaultVariants: {
         style: 'default',
         display: 'flex',
+        hasAdjacentIcon: false,
       },
     },
   },)
@@ -273,6 +305,7 @@
       variant,
       size,
       inline,
+      hasAdjacentIcon: !!LeftIcon || !!RightIcon,
       iconOnly: Icon ? true : false,
       rounded,
       class: props.class,
@@ -297,6 +330,7 @@
       class={contentsStyle({
         style: variant !== 'headless' ? 'default' : 'headless',
         display: inline ? 'inline' : 'flex',
+        hasAdjacentIcon: !!LeftIcon || !!RightIcon,
       },)}
       class:invisible={loading}
     >

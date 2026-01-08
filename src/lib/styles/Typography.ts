@@ -1,4 +1,4 @@
-import { cva, type VariantProps, } from '$lib/styles/cva'
+import { cva, type VariantProps, } from '$lib/styles/cva.ts'
 
 export const Typography = cva({
   variants: {

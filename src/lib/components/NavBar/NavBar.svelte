@@ -1,6 +1,14 @@
 <script module lang="ts">
   const items = [
     {
+      destination: '/work',
+      title: 'Work',
+    },
+    {
+      destination: '/about',
+      title: 'About',
+    },
+    {
       destination: '/contact',
       title: 'Contact',
     },

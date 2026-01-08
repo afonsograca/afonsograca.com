@@ -1,6 +1,6 @@
 <script module lang="ts">
   const THEME = 'theme'
-  const themeOptions: Options = [
+  const themeOptions: Options<string> = [
     {
       value: 'light',
       Icon: Light,
@@ -43,7 +43,7 @@
 
   type Props = Pick<ToggleProps, 'class' | 'style'>
 
-  let theme: Option | undefined = $state(
+  let theme: Option<string> | undefined = $state(
     (() => {
       if (!browser) return undefined
       const storedTheme = localStorage.getItem(THEME,)

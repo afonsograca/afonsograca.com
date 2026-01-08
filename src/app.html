@@ -21,7 +21,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     %sveltekit.head%
   </head>
-  <body data-sveltekit-preload-data="hover">
+
+  <!-- FIXME: data-sveltekit-preload-data="hover" when this is merged https://github.com/sveltejs/svelte/pull/17335 -->
+  <body data-sveltekit-preload-data="off">
     <div style="display: contents">%sveltekit.body%</div>
   </body>
 </html>

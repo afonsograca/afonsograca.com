@@ -32,5 +32,8 @@
 
   "typescript.preferences.autoImportSpecifierExcludeRegexes": [
     "^(node:)?os$"
+  ],
+  "cSpell.words": [
+    "iconoir"
   ]
 }

@@ -18,12 +18,14 @@
   // To make changes to top-level options such as include and exclude, we recommend extending
   // the generated config; see https://svelte.dev/docs/kit/configuration#typescript
   "include": [
+    "./.svelte-kit/ambient.d.ts",
+    "./.svelte-kit/non-ambient.d.ts",
+    "./.svelte-kit/types/**/$types.d.ts",
+    "./src/**/*.js",
+    "./src/**/*.ts",
     "./src/**/*.svelte",
-    "./src/**/*.svelte.ts",
-    "./src/**/*.svelte.js",
     "./src/**/*.d.ts",
     "./*.config.mjs",
-    "./*.config.mts",
-    "src/lib/styles/Typography.ts"
+    "./*.config.mts"
   ]
 }

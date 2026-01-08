@@ -1,10 +1,19 @@
 <script module lang="ts">
-  export interface Option {
-    value: string | boolean
+  type Value = string | boolean
+  export interface Option<T extends Value = boolean,> {
+    value: T
     Icon?: Icon
     accentColor?: string
   }
-  export type Options = [Option, Option, ...Option[],]
+  export type Options<T extends Value = boolean,> = [Option<T>, Option<T>, ...Option<T>[],]
+
+  export interface Props<T extends Value = boolean,> extends Pick<SvelteHTMLElements['div'], 'class' | 'style'> {
+    options?: Options<T>
+    name?: string
+    value?: Option<T>
+    onChange?: (value: Option<T>,) => void
+  }
+
   const defaultOptions: Options = [
     {
       value: false,
@@ -16,24 +25,18 @@
   ]
 </script>
 
-<script lang="ts">
+<script lang="ts" generics="T extends (string | boolean) = boolean">
   import type { Icon, } from '$lib/utils/types'
   import type { SvelteHTMLElements, } from 'svelte/elements'
 
-  export interface Props extends Pick<SvelteHTMLElements['div'], 'class' | 'style'> {
-    options?: Options
-    name?: string
-    value?: Option
-  }
-
   let {
-    options: argOptions = defaultOptions,
+    options: argOptions = defaultOptions as Options<T>,
     name = crypto.randomUUID(),
     value = $bindable(),
     style,
     ...props
-  }: Props = $props()
-  let options = $derived(argOptions.length > 1 ? argOptions : defaultOptions,)
+  }: Props<T> = $props()
+  let options = $derived(argOptions.length > 1 ? argOptions : defaultOptions as Options<T>,)
   let toggleTranslate = $derived.by(() => {
     const selectedIndex = value ? options.findIndex((opt,) => opt.value.toString() === value?.value.toString()) : 0
     return selectedIndex * 3.25 + selectedIndex * 0.125
@@ -74,7 +77,11 @@
         name={name}
         id={optionValue.toString()}
         value={optionValue}
-        onclick={() => value = options[index]}
+        onclick={() => {
+          if (value === optionValue) return
+          value = options[index]
+          props.onChange?.(value,)
+        }}
         checked={isChecked}
       />
     </label>
