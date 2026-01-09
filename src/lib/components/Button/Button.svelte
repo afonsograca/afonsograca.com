@@ -15,7 +15,7 @@
 
   const style = cva(
     {
-      base: 'relative active:not-disabled:translate-y-px cursor-pointer  disabled:cursor-auto',
+      base: 'relative active:not-disabled:translate-y-px cursor-pointer  disabled:cursor-auto rounded-lg',
       variants: {
         ...buttonSizes,
         inline: {
@@ -30,23 +30,25 @@
           true: '',
           false: '',
         },
-        rounded: {
-          default: 'rounded',
-          extra: 'rounded-lg',
-        },
         variant: {
           headless: null,
           primary: [
-            'bg-black bg-linear-to-t from-white-l2/15 to-35% text-white shadow-colored-button',
-            'hover:not-disabled:bg-button-primary-hover',
-            'active:not-disabled:bg-button-primary-active active:enabled:shadow-colored-button-active',
-            'disabled:bg-button-primary-disabled',
+            'not-disabled:bg-black-l1 not-disabled:bg-linear-to-b from-black-l1/0 to-white-l1/15 from-60% to-100% text-white not-disabled:shadow-button-light dark:not-disabled:shadow-button-dark',
+            'hover:not-disabled:bg-black',
+            'active:not-disabled:bg-black active:not-disabled:shadow-primary-button-active not-disabled:dark:active:bg-linear-to-t',
+            'disabled:bg-grey',
           ],
-          secondary:
-            'bg-button-secondary text-button-primary shadow-secondary-button hover:not-disabled:bg-button-secondary-hover hover:not-disabled:shadow-secondary-button-hover active:not-disabled:bg-button-secondary-active active:not-disabled:shadow-secondary-button-active disabled:text-button-primary-disabled disabled:shadow-button-primary-disabled',
+          secondary: [
+            'not-disabled:bg-white-l1 not-disabled:text-black-l1 not-disabled:shadow-button-light dark:not-disabled:shadow-button-dark',
+            'hover:not-disabled:bg-white dark:hover:not-disabled:bg-grey-l2',
+            'active:not-disabled:bg-grey-l2 dark:active:not-disabled:bg-grey-l1 active:not-disabled:shadow-button-active-light dark:active:not-disabled:shadow-button-active-dark',
+            'disabled:text-white disabled:bg-grey disabled:shadow-button-primary-disabled',
+          ],
           tertiary: [
             'bg-transparent',
-            'active:not-disabled:shadow-tertiary-inline-button-active-light dark:active:not-disabled:shadow-tertiary-inline-button-active-dark',
+            'hover:not-disabled:bg-white dark:hover:not-disabled:bg-black-l1',
+            'active:not-disabled:bg-grey-l2 dark:active:not-disabled:bg-grey-d3 active:not-disabled:shadow-button-active-light dark:active:not-disabled:shadow-button-active-dark',
+            'disabled:text-grey',
           ],
           'tertiary-dark':
             'bg-button-tertiary text-button-primary hover:not-disabled:bg-button-tertiary-hover/10 active:not-disabled:bg-button-tertiary-active/15 active:not-disabled:shadow-secondary-button-active  disabled:text-button-primary-disabled',
@@ -75,9 +77,18 @@
         {
           iconOnly: false,
           inline: false,
+          hasAdjacentIcon: false,
           size: ['medium', 'large',],
           variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
-          class: 'px-[12px] py-[6px]',
+          class: 'px-3 py-4 sm:py-2',
+        },
+        {
+          iconOnly: false,
+          inline: false,
+          hasAdjacentIcon: true,
+          size: ['medium', 'large',],
+          variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
+          class: 'px-3 py-3',
         },
         {
           iconOnly: true,
@@ -103,10 +114,7 @@
           inline: false,
           variant: 'tertiary',
           class: [
-            'bg-transparent text-foreground-primary',
-            'hover:not-disabled:bg-grey-l2 dark:hover:not-disabled:bg-grey-d3',
-            'active:not-disabled:bg-grey-l1 dark:active:not-disabled:bg-black-l1',
-            'disabled:text-grey',
+            'text-foreground-primary',
           ],
         },
         {
@@ -116,7 +124,6 @@
             'text-button-tertiary',
             'hover:not-disabled:text-button-tertiary-hover',
             'active:not-disabled:text-button-tertiary-active',
-            'disabled:text-button-tertiary-disabled',
           ],
         },
         {
@@ -148,13 +155,12 @@
         size: 'medium',
         iconOnly: false,
         inline: false,
-        rounded: 'default',
         hasAdjacentIcon: false,
       },
     },
   )
   const iconStyling = cva({
-    base: 'size-5',
+    base: 'size-4 m-0.5 shrink-0',
     variants: {
       ...buttonSizes,
       position: {
@@ -162,8 +168,8 @@
         right: '',
       },
       inline: {
-        true: 'translate-y-[0.15em]',
-        false: '',
+        true: null,
+        false: null,
       },
     },
     compoundVariants: [
@@ -209,7 +215,7 @@
         flex: 'flex items-center justify-center-safe',
       },
       hasAdjacentIcon: {
-        true: 'items-end-safe',
+        true: 'items-center-safe',
         false: 'items-baseline',
       },
       defaultVariants: {
@@ -273,7 +279,6 @@
     size = 'medium',
     inline = false,
     loading = false,
-    rounded = 'default',
     Icon,
     LeftIcon,
     RightIcon,
@@ -307,7 +312,6 @@
       inline,
       hasAdjacentIcon: !!LeftIcon || !!RightIcon,
       iconOnly: Icon ? true : false,
-      rounded,
       class: props.class,
     },),
   )}
@@ -337,12 +341,16 @@
       {#if       LeftIcon}
         <LeftIcon class={iconStyling({ position: 'left', size, inline, },)}></LeftIcon>
       {/if}
-      <Text
-        type={textType(variant, size,)}
-        color="unstyled"
-      >
-        {@render         props.children?.()}
-      </Text>
+      {#if       inline}
+        <span>{@render         props.children?.()}</span>
+      {:else}
+        <Text
+          type={textType(variant, size,)}
+          color="unstyled"
+        >
+          {@render         props.children?.()}
+        </Text>
+      {/if}
       {#if       RightIcon}
         <RightIcon class={iconStyling({ position: 'right', size, inline, },)}></RightIcon>
       {/if}

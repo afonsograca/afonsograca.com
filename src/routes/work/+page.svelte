@@ -1,46 +1,32 @@
 <script lang="ts">
+  import Button from '$lib/components/Button/Button.svelte'
   import Text from '$lib/components/Text/Text.svelte'
+  import Talk from './Talk.svelte'
+  import Plus from '~icons/iconoir/plus'
+  import { pastTalks, upcomingTalks, } from './talks.remote.ts'
+
+  let pastTalksList = $derived(await pastTalks(),)
 </script>
 
-<Text type="hero">Work</Text>
-<Text type="subhead">I've worked on a variety of projects, from small startups to large corporations.</Text>
-<img
-  src="https://images.unsplash.com/photo-1558929996-da64ba858215?q=80&w=2346&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D"
-  alt="Work 1"
-  class="w-1/2 h-auto mx-auto"
->
-<Text type="hero"
->Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-  aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-  occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</Text>
-<Text type="hero"
->Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-  aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-  occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</Text>
-<Text type="hero"
->Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-  aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-  occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</Text>
-<Text type="hero"
->Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-  aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-  occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</Text>
-<Text type="hero"
->Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-  aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-  occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</Text>
-<Text type="hero"
->Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-  aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-  occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</Text>
+<Text type="largeTitle">Projects</Text>
 <Text type="body"
->Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna
-  aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
-  Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur. Excepteur sint
-  occaecat cupidatat non proident, sunt in culpa qui officia deserunt mollit anim id est laborum.</Text>
+>I've worked on a variety of projects, from small startups to large corporations. Of course, with a bunch of OSS
+  projects along the way.</Text>
+
+<Text type="largeTitle" class="pt-6">Talks</Text>
+<Text type="body" class="pb-4"
+>Being part of the tech community sometimes means giving back to the community. Here are some of the talks I've
+  given.</Text>
+<Text type="title1">Upcoming</Text>
+{#each   await upcomingTalks() as talk, index (  index)}
+  <Text type="body">{talk.title}</Text>
+{:else}
+  <Text type="body" class="pb-4">Nothing on the docket at the moment.</Text>
+{/each}
+
+<Text type="title1">Past</Text>
+<div class="flex flex-col gap-6 sm:gap-0 pt-2">
+  {#each     pastTalksList as talk, index (    index)}
+    <Talk {talk} />
+  {/each}
+</div>

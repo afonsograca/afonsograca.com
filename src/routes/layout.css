@@ -171,6 +171,10 @@
   --color-inherit: inherit;
   --color-current: currentColor;
 
+  --color-black-d1: oklch(
+    from var(--color-black) calc(l * var(--shade-distribution-factor-1))
+      calc(c * var(--shade-chroma-scale-1)) h
+  );
   --color-black: oklch(0.2465 0.0171 280.08);
   --color-black-l1: oklch(0.2867 0.0274 281.54);
   --color-grey-d3: oklch(0.3674 0.0283 254.61);
@@ -179,8 +183,8 @@
   --color-grey: oklch(0.7826 0 0);
   --color-grey-l1: oklch(0.8699 0 0);
   --color-grey-l2: oklch(0.931 0 0);
-  --color-white: oklch(0.9702 0 0);
-  --color-white-l1: oklch(0.9851 0 0);
+  --color-white: rgb(245, 245, 245);
+  --color-white-l1: rgb(250, 250, 250);
 
   --color-pink-light: oklch(0.533 0.2197 348.2);
   --color-pink-dark: oklch(0.5884 0.2412 347.72);
@@ -227,12 +231,168 @@
     var(--color-yellow-light),
     var(--color-yellow-dark)
   );
+  --color-yellow-l1-light: oklch(
+    from var(--color-yellow-light)
+      calc(l + (1 - l) * var(--tint-distribution-factor-1))
+      calc(c * var(--tint-chroma-scale-1)) h
+  );
+  --color-yellow-l1-dark: oklch(
+    from var(--color-yellow-dark)
+      calc(l + (1 - l) * var(--tint-distribution-factor-1))
+      calc(c * var(--tint-chroma-scale-1)) h
+  );
+  --color-yellow-l1: light-dark(
+    var(--color-yellow-l1-light),
+    var(--color-yellow-l1-dark)
+  );
+  --color-yellow-l2-light: oklch(
+    from var(--color-yellow-light)
+      calc(l + (1 - l) * var(--tint-distribution-factor-2))
+      calc(c * var(--tint-chroma-scale-2)) h
+  );
+  --color-yellow-l2-dark: oklch(
+    from var(--color-yellow-dark)
+      calc(l + (1 - l) * var(--tint-distribution-factor-2))
+      calc(c * var(--tint-chroma-scale-2)) h
+  );
+  --color-yellow-l2: light-dark(
+    var(--color-yellow-l2-light),
+    var(--color-yellow-l2-dark)
+  );
+  --color-yellow-l3-light: oklch(
+    from var(--color-yellow-light)
+      calc(l + (1 - l) * var(--tint-distribution-factor-3))
+      calc(c * var(--tint-chroma-scale-3)) h
+  );
+  --color-yellow-l3-dark: oklch(
+    from var(--color-yellow-dark)
+      calc(l + (1 - l) * var(--tint-distribution-factor-3))
+      calc(c * var(--tint-chroma-scale-3)) h
+  );
+  --color-yellow-l3: light-dark(
+    var(--color-yellow-l3-light),
+    var(--color-yellow-l3-dark)
+  );
+  --color-yellow-d1-light: oklch(
+    from var(--color-yellow-light) calc(l * var(--shade-distribution-factor-1))
+      calc(c * var(--shade-chroma-scale-1)) h
+  );
+  --color-yellow-d1-dark: oklch(
+    from var(--color-yellow-dark) calc(l * var(--shade-distribution-factor-1))
+      calc(c * var(--shade-chroma-scale-1)) h
+  );
+  --color-yellow-d1: light-dark(
+    var(--color-yellow-d1-light),
+    var(--color-yellow-d1-dark)
+  );
+  --color-yellow-d2-light: oklch(
+    from var(--color-yellow-light) calc(l * var(--shade-distribution-factor-2))
+      calc(c * var(--shade-chroma-scale-2)) h
+  );
+  --color-yellow-d2-dark: oklch(
+    from var(--color-yellow-dark) calc(l * var(--shade-distribution-factor-2))
+      calc(c * var(--shade-chroma-scale-2)) h
+  );
+  --color-yellow-d2: light-dark(
+    var(--color-yellow-d2-light),
+    var(--color-yellow-d2-dark)
+  );
+  --color-yellow-d3-light: oklch(
+    from var(--color-yellow-light) calc(l * var(--shade-distribution-factor-3))
+      calc(c * var(--shade-chroma-scale-3)) h
+  );
+  --color-yellow-d3-dark: oklch(
+    from var(--color-yellow-dark) calc(l * var(--shade-distribution-factor-3))
+      calc(c * var(--shade-chroma-scale-3)) h
+  );
+  --color-yellow-d3: light-dark(
+    var(--color-yellow-d3-light),
+    var(--color-yellow-d3-dark)
+  );
 
   --color-green-d1: oklch(0.7431 0.1514 133.86);
 
   --color-green-light: oklch(0.6271 0.1699 149.21);
   --color-green-dark: oklch(0.7545 0.1831 151.95);
   --color-green: light-dark(var(--color-green-light), var(--color-green-dark));
+  --color-green-l1-light: oklch(
+    from var(--color-green-light)
+      calc(l + (1 - l) * var(--tint-distribution-factor-1))
+      calc(c * var(--tint-chroma-scale-1)) h
+  );
+  --color-green-l1-dark: oklch(
+    from var(--color-green-dark)
+      calc(l + (1 - l) * var(--tint-distribution-factor-1))
+      calc(c * var(--tint-chroma-scale-1)) h
+  );
+  --color-green-l1: light-dark(
+    var(--color-green-l1-light),
+    var(--color-green-l1-dark)
+  );
+  --color-green-l2-light: oklch(
+    from var(--color-green-light)
+      calc(l + (1 - l) * var(--tint-distribution-factor-2))
+      calc(c * var(--tint-chroma-scale-2)) h
+  );
+  --color-green-l2-dark: oklch(
+    from var(--color-green-dark)
+      calc(l + (1 - l) * var(--tint-distribution-factor-2))
+      calc(c * var(--tint-chroma-scale-2)) h
+  );
+  --color-green-l2: light-dark(
+    var(--color-green-l2-light),
+    var(--color-green-l2-dark)
+  );
+  --color-green-l3-light: oklch(
+    from var(--color-green-light)
+      calc(l + (1 - l) * var(--tint-distribution-factor-3))
+      calc(c * var(--tint-chroma-scale-3)) h
+  );
+  --color-green-l3-dark: oklch(
+    from var(--color-green-dark)
+      calc(l + (1 - l) * var(--tint-distribution-factor-3))
+      calc(c * var(--tint-chroma-scale-3)) h
+  );
+  --color-green-l3: light-dark(
+    var(--color-green-l3-light),
+    var(--color-green-l3-dark)
+  );
+  --color-green-d1-light: oklch(
+    from var(--color-green-light) calc(l * var(--shade-distribution-factor-1))
+      calc(c * var(--shade-chroma-scale-1)) h
+  );
+  --color-green-d1-dark: oklch(
+    from var(--color-green-dark) calc(l * var(--shade-distribution-factor-1))
+      calc(c * var(--shade-chroma-scale-1)) h
+  );
+  --color-green-d1: light-dark(
+    var(--color-green-d1-light),
+    var(--color-green-d1-dark)
+  );
+  --color-green-d2-light: oklch(
+    from var(--color-green-light) calc(l * var(--shade-distribution-factor-2))
+      calc(c * var(--shade-chroma-scale-2)) h
+  );
+  --color-green-d2-dark: oklch(
+    from var(--color-green-dark) calc(l * var(--shade-distribution-factor-2))
+      calc(c * var(--shade-chroma-scale-2)) h
+  );
+  --color-green-d2: light-dark(
+    var(--color-green-d2-light),
+    var(--color-green-d2-dark)
+  );
+  --color-green-d3-light: oklch(
+    from var(--color-green-light) calc(l * var(--shade-distribution-factor-3))
+      calc(c * var(--shade-chroma-scale-3)) h
+  );
+  --color-green-d3-dark: oklch(
+    from var(--color-green-dark) calc(l * var(--shade-distribution-factor-3))
+      calc(c * var(--shade-chroma-scale-3)) h
+  );
+  --color-green-d3: light-dark(
+    var(--color-green-d3-light),
+    var(--color-green-d3-dark)
+  );
 
   --color-teal: oklch(0.6252 0.106 186.67);
 
@@ -313,6 +473,34 @@
     )
   );
 
+  --color-background-warning-light: var(--color-yellow-l3);
+  --color-background-warning-dark: var(--color-yellow-d2);
+  --color-background-warning: light-dark(
+    var(--color-background-warning-light),
+    var(--color-background-warning-dark)
+  );
+
+  --color-background-success-light: var(--color-green-l3);
+  --color-background-success-dark: var(--color-green-d2);
+  --color-background-success: light-dark(
+    var(--color-background-success-light),
+    var(--color-background-success-dark)
+  );
+
+  --color-background-info-light: var(--color-cyan-l3);
+  --color-background-info-dark: var(--color-cyan-d2);
+  --color-background-info: light-dark(
+    var(--color-background-info-light),
+    var(--color-background-info-dark)
+  );
+
+  --color-background-neutral-light: var(--color-grey-l2);
+  --color-background-neutral-dark: var(--color-grey-d3);
+  --color-background-neutral: light-dark(
+    var(--color-background-neutral-light),
+    var(--color-background-neutral-dark)
+  );
+
   /* Surfaces */
   --color-surface: light-dark(var(--color-white), var(--color-black-l1));
   --color-surface-light: var(--color-white);
@@ -338,6 +526,41 @@
   --color-foreground-tertiary: light-dark(
     var(--color-grey-d1),
     var(--color-grey)
+  );
+
+  --color-foreground-success-light: var(--color-green-d2);
+  --color-foreground-success-dark: var(--color-green-l3);
+  --color-foreground-success: light-dark(
+    var(--color-foreground-success-light),
+    var(--color-foreground-success-dark)
+  );
+
+  --color-foreground-error-light: var(--color-red-d3);
+  --color-foreground-error-dark: var(--color-red-l3);
+  --color-foreground-error: light-dark(
+    var(--color-foreground-error-light),
+    var(--color-foreground-error-dark)
+  );
+
+  --color-foreground-warning-light: var(--color-yellow-d2);
+  --color-foreground-warning-dark: var(--color-yellow-l3);
+  --color-foreground-warning: light-dark(
+    var(--color-foreground-warning-light),
+    var(--color-foreground-warning-dark)
+  );
+
+  --color-foreground-info-light: var(--color-cyan-d2);
+  --color-foreground-info-dark: var(--color-cyan-l3);
+  --color-foreground-info: light-dark(
+    var(--color-foreground-info-light),
+    var(--color-foreground-info-dark)
+  );
+
+  --color-foreground-neutral-light: var(--color-grey-d3);
+  --color-foreground-neutral-dark: var(--color-grey-l2);
+  --color-foreground-neutral: light-dark(
+    var(--color-foreground-neutral-light),
+    var(--color-foreground-neutral-dark)
   );
 
   /* Buttons */
@@ -416,19 +639,35 @@
       color-mix(in oklch, var(--color-black) 25%, transparent) inset,
     0rem 0.125rem 0.0625rem 0rem
       color-mix(in oklch, var(--color-black) 40%, transparent) inset;
-  --shadow-colored-button: 0 -1px 0 1px color-mix(
+
+  --shadow-button-light: 0 -1px 0 1px color-mix(
         in oklch,
-        var(--color-black-d3) 30%,
+        oklch(0 0 0) 80%,
         transparent
       ) inset,
-    0 0 0 1px color-mix(in oklch, var(--color-black-l1) 30%, transparent) inset,
-    0 0.5px 0 1.5px color-mix(in oklch, var(--color-white-l2) 30%, transparent)
+    0 0 0 1px var(--color-black-l1) inset,
+    0 0.5px 0 1.5px color-mix(in oklch, var(--color-white-l1) 25%, transparent)
       inset;
-  --shadow-colored-button-active: -1px 0 1px 0
-      color-mix(in oklch, var(--color-black-d3) 20%, transparent) inset,
-    1px 0 1px 0 color-mix(in oklch, var(--color-black-d3) 20%, transparent)
-      inset,
-    0 2px 0 0 color-mix(in oklch, var(--color-black-d3) 60%, transparent) inset;
+  --shadow-button-dark: 0 -1px 0 1px color-mix(
+        in oklch,
+        var(--color-black-d1) 80%,
+        transparent
+      ) inset,
+    0 0 0 1px var(--color-black-l1) inset,
+    0 0.5px 0 1.5px color-mix(in oklch, var(--color-white-l1) 25%, transparent)
+      inset;
+  --shadow-primary-button-active: -1px 0 1px 0 oklch(0 0 0) inset,
+    1px 0 1px 0 oklch(0 0 0) inset, 0 3px 1px 0 oklch(0 0 0) inset;
+
+  --shadow-button-active-light: -1px 0 1px 0
+      color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
+    1px 0 1px 0 color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
+    0 3px 1px 0 color-mix(in oklch, var(--color-black) 20%, transparent) inset;
+
+  --shadow-button-active-dark: -1px 0 1px 0
+      color-mix(in oklch, var(--color-black) 32.2%, transparent) inset,
+    1px 0 1px 0 color-mix(in oklch, var(--color-black) 32.2%, transparent) inset,
+    0 3px 1px 0 color-mix(in oklch, var(--color-black) 60%, transparent) inset;
 
   --shadow-colored-button: 0 -1px 0 1px color-mix(
         in oklch,
@@ -442,12 +681,6 @@
       color-mix(in oklch, var(--color-black) 20%, transparent) inset,
     1px 0 1px 0 color-mix(in oklch, var(--color-black) 20%, transparent) inset,
     0 2px 0 0 color-mix(in oklch, var(--color-black) 60%, transparent) inset;
-
-  --shadow-tertiary-inline-button-active-light: 0 1px 2px 0
-    color-mix(in oklch, var(--color-black) 12%, transparent) inset;
-
-  --shadow-tertiary-inline-button-active-dark: 0 1px 1px 0
-    color-mix(in oklch, var(--color-black) 95%, transparent) inset;
 
   /* Corner radius */
   --radius-inherit: inherit;

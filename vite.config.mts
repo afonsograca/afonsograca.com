@@ -1,4 +1,5 @@
 import deno from '@deno/vite-plugin'
+import { enhancedImages, } from '@sveltejs/enhanced-img'
 import { sveltekit, } from '@sveltejs/kit/vite'
 import tailwindcss from '@tailwindcss/vite'
 import { FileSystemIconLoader, } from 'unplugin-icons/loaders'
@@ -10,6 +11,7 @@ export default defineConfig({
   plugins: [
     deno(),
     tailwindcss(),
+    enhancedImages(),
     sveltekit(),
     Icons({
       compiler: 'svelte',

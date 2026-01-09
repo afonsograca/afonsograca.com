@@ -46,7 +46,7 @@
 <div
   style={style}
   class={[
-    'relative rounded-full border border-border overflow-hidden bg-border flex flex-row gap-0.5',
+    'relative rounded-full border border-border overflow-hidden bg-border inline-flex flex-row gap-0.5',
     "before:content-[''] before:absolute before:pointer-events-none before:inset-0 before:rounded-full before:shadow-concave-light dark:before:shadow-concave-dark before:mix-blend-luminosity before:z-10",
     props.class,
   ]}
