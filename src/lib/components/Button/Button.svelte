@@ -88,7 +88,7 @@
           hasAdjacentIcon: true,
           size: ['medium', 'large',],
           variant: ['primary', 'secondary', 'tertiary', 'tertiary-dark', 'success', 'destructive',],
-          class: 'px-3 py-3',
+          class: 'px-3 py-3 sm:py-1',
         },
         {
           iconOnly: true,
