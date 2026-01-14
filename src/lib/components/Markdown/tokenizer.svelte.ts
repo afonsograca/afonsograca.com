@@ -1,3 +1,4 @@
+import Code from '$lib/components/Markdown/renderers/Code.svelte'
 import Italics from '$lib/components/Markdown/renderers/Em.svelte'
 import Generic from '$lib/components/Markdown/renderers/Generic.svelte'
 import Heading from '$lib/components/Markdown/renderers/Heading.svelte'
@@ -143,6 +144,22 @@ export const processMarkedToken = (token: Token,): SupportedToken => {
     }
   } else if (isImageToken(token,)) {
     return processMarkedImageToken(token, 'inline',)
+  } else if (token.type === 'code') {
+    return {
+      Component: Code,
+      value: token.text,
+      props: {
+        type: 'block',
+      },
+    }
+  } else if (token.type === 'codespan') {
+    return {
+      Component: Code,
+      value: token.text,
+      props: {
+        type: 'inline',
+      },
+    }
   }
 
   return {

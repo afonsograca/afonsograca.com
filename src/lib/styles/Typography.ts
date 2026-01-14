@@ -26,6 +26,9 @@ export const Typography = cva({
       buttonLarge: 'font-satoshi text-[13px] font-medium leading-none',
       navigation: 'font-josefin text-[36px] sm:text-[20px] font-semibold leading-none translate-y-0.5',
       label: 'font-satoshi text-[13px] font-semibold leading-tight',
+
+      code: 'font-commit-mono text-[0.9em] font-normal bg-border rounded p-1',
+      codeBlock: 'font-commit-mono text-[14px] font-normal leading-[1.7]',
     },
     color: {
       primary: 'text-foreground-primary',

@@ -34,6 +34,14 @@
   font-display: swap;
 }
 
+@font-face {
+  font-family: 'Commit Mono';
+  src: url('/fonts/Commit Mono/CommitMono-VariableFont.woff2') format('woff2');
+  font-weight: 300 700;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   /*
   🎨 TINT/SHADE SCALE GENERATION — OKLCH
@@ -589,6 +597,7 @@
   /* Fonts */
   --font-josefin: 'Josefin Sans', sans-serif;
   --font-satoshi: 'Satoshi', sans-serif;
+  --font-commit-mono: 'Commit Mono', monospace;
 
   /* Shadows */
   --shadow-lip: 0 1px 0 0
