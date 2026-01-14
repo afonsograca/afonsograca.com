@@ -213,6 +213,7 @@
       display: {
         inline: 'inline-flex',
         flex: 'flex items-center justify-center-safe',
+        contents: 'contents',
       },
       hasAdjacentIcon: {
         true: 'items-center-safe',
@@ -245,20 +246,29 @@
     openInNewTab?: boolean
     ariaExpanded?: boolean
     ariaCurrent?: boolean | 'page' | 'step' | 'location' | 'date' | 'time' | null
+    display?: 'inline' | 'flex' | 'contents'
   }
 
-  interface ButtonProps
-    extends
-      BaseProps,
-      Partial<Omit<HTMLButtonElement, 'children' | 'onclick' | 'title' | 'ariaExpanded' | 'ariaCurrent'>>
+  interface ButtonProps extends
+    BaseProps,
+    Partial<
+      Omit<
+        HTMLButtonElement,
+        'children' | 'onclick' | 'title' | 'ariaExpanded' | 'ariaCurrent' | 'display' | 'inline'
+      >
+    >
   {
     href?: never
     download?: never
   }
-  export interface LinkProps
-    extends
-      BaseProps,
-      Partial<Omit<HTMLAnchorElement, 'children' | 'onclick' | 'type' | 'title' | 'ariaExpanded' | 'ariaCurrent'>>
+  export interface LinkProps extends
+    BaseProps,
+    Partial<
+      Omit<
+        HTMLAnchorElement,
+        'children' | 'onclick' | 'type' | 'title' | 'ariaExpanded' | 'ariaCurrent' | 'display' | 'inline'
+      >
+    >
   {
     type?: never
   }
@@ -277,7 +287,7 @@
     variant,
     type = 'submit',
     size = 'medium',
-    inline = false,
+    display = 'flex',
     loading = false,
     Icon,
     LeftIcon,
@@ -292,7 +302,7 @@
   }: Props = $props()
 
   const element = props.href ? 'a' : 'button'
-  const contentsElement = $derived(inline ? 'span' : 'div',)
+  const contentsElement = $derived(display === 'inline' ? 'span' : 'div',)
   const role = props.role ?? (props.href ? 'link' : 'button')
   const htmlProps = props as unknown as SvelteHTMLElements[typeof element]
   let DisplayIcon = $derived(loading ? ProgressIndicator : Icon,)
@@ -309,7 +319,7 @@
     style({
       variant,
       size,
-      inline,
+      inline: display === 'inline',
       hasAdjacentIcon: !!LeftIcon || !!RightIcon,
       iconOnly: Icon ? true : false,
       class: props.class,
@@ -333,16 +343,18 @@
       this={contentsElement}
       class={contentsStyle({
         style: variant !== 'headless' ? 'default' : 'headless',
-        display: inline ? 'inline' : 'flex',
+        display,
         hasAdjacentIcon: !!LeftIcon || !!RightIcon,
       },)}
       class:invisible={loading}
     >
       {#if       LeftIcon}
-        <LeftIcon class={iconStyling({ position: 'left', size, inline, },)}></LeftIcon>
+        <LeftIcon class={iconStyling({ position: 'left', size, inline: display === 'inline', },)}></LeftIcon>
       {/if}
-      {#if       inline}
+      {#if       display === 'inline'}
         <span>{@render         props.children?.()}</span>
+      {:else if       display === 'contents'}
+        {@render       props.children?.()}
       {:else}
         <Text
           type={textType(variant, size,)}
@@ -352,7 +364,7 @@
         </Text>
       {/if}
       {#if       RightIcon}
-        <RightIcon class={iconStyling({ position: 'right', size, inline, },)}></RightIcon>
+        <RightIcon class={iconStyling({ position: 'right', size, inline: display === 'inline', },)}></RightIcon>
       {/if}
     </svelte:element>
   {/if}

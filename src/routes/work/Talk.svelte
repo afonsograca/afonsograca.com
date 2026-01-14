@@ -14,7 +14,7 @@
 </script>
 
 <div class="flex flex-col sm:flex-row sm:not-last:border-b sm:border-border gap-3 sm:gap-0">
-  <Button href={talk.slidesUrl} openInNewTab class="overflow-hidden rounded-none">
+  <Button variant="headless" display="contents" href={talk.slidesUrl} openInNewTab class="overflow-hidden rounded-none">
     <enhanced:img
       src={asset(talk.asset,)}
       alt={talk.title}
@@ -23,7 +23,7 @@
       ]}
     />
   </Button>
-  <div class="flex flex-col gap-2 flex-1 sm:p-2">
+  <div class="flex flex-col gap-2 flex-1 sm:p-4">
     <div class="flex flex-row justify-between items-center">
       <Text type="title1">{talk.title}</Text>
       {#if         talk.videoUrl}
@@ -32,7 +32,7 @@
     </div>
     <Text type="title3">
       {#if         talk.url}
-        <Button variant="tertiary" href={talk.url} openInNewTab inline>{talk.organizer}</Button>
+        <Button variant="tertiary" href={talk.url} openInNewTab display="inline">{talk.organizer}</Button>
       {:else}
         <span>{talk.organizer}</span>
       {/if}

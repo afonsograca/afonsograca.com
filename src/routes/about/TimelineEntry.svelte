@@ -69,7 +69,7 @@
     {:else}
       <div class="flex flex-row gap-2">
         <Icon class="size-4 mt-1.5 shrink-0" />
-        <Text type="body"><Markdown content={entry.description}></Markdown></Text>
+        <Markdown content={entry.description}></Markdown>
       </div>
       {#if     shouldShowYear}
         <Text type="callout" class="absolute top-3 -left-4 w-12 -translate-x-12 text-end">

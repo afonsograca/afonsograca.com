@@ -64,7 +64,7 @@
     <Text type="body">
       The best way to reach me is probably through <Button
         variant="tertiary"
-        inline
+        display="inline"
         href="https://www.linkedin.com/in/afonsograca/"
         openInNewTab
         LeftIcon={Linkedin}

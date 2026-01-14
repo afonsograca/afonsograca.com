@@ -50,9 +50,9 @@
       </div>
     </footer>
   </div>
-  {#snippet failed()}
+  <!-- {#snippet failed()}
     <Error />
-  {/snippet}
+  {/snippet} -->
 </svelte:boundary>
 
 <!-- <div class="block h-px bg-black w-full absolute inset-0 top-[50dvh]"></div> -->

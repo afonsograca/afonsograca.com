@@ -13,7 +13,7 @@
 
 <Button
   variant="tertiary"
-  inline
+  display="inline"
   href={href}
   tooltip={title}
   openInNewTab

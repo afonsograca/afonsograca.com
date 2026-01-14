@@ -1,13 +1,15 @@
 import Italics from '$lib/components/Markdown/renderers/Em.svelte'
 import Generic from '$lib/components/Markdown/renderers/Generic.svelte'
 import Heading from '$lib/components/Markdown/renderers/Heading.svelte'
+import Image from '$lib/components/Markdown/renderers/Image.svelte'
 import Link from '$lib/components/Markdown/renderers/Link.svelte'
 import List from '$lib/components/Markdown/renderers/List.svelte'
 import ListItem from '$lib/components/Markdown/renderers/ListItem.svelte'
+import Newline from '$lib/components/Markdown/renderers/Newline.svelte'
 import Paragraph from '$lib/components/Markdown/renderers/Paragraph.svelte'
 import Space from '$lib/components/Markdown/renderers/Space.svelte'
 import Bold from '$lib/components/Markdown/renderers/Strong.svelte'
-import { marked, type MarkedToken, type Token, } from 'marked'
+import { marked, type MarkedToken, type Token, type Tokens, } from 'marked'
 import type { Component, } from 'svelte'
 
 const isMarkedToken = (token: Token,): token is MarkedToken => {
@@ -54,17 +56,37 @@ export type SupportedToken =
     Component: typeof Space,
   }
 
+const isImageToken = (token: Token,): token is Tokens.Image => {
+  return token.type === 'image'
+}
+const processMarkedImageToken = (token: Tokens.Image, type: 'figure' | 'inline',): SupportedToken => {
+  return {
+    Component: Image,
+    value: token.tokens.map(processMarkedToken,),
+    props: {
+      src: token.href,
+      title: token.title,
+      alt: token.text,
+      type,
+    },
+  }
+}
+
 export const processMarkedToken = (token: Token,): SupportedToken => {
   if (!isMarkedToken(token,)) {
     return {
       type: 'unsupported',
-      value: 'tokens' in token ? token.tokens.map(processMarkedToken,) : [],
+      value: 'tokens' in token ? token.tokens!.map(processMarkedToken,) : [],
       Component: Generic,
     }
   }
   if (token.type === 'text') {
     return {
       value: token.tokens ? token.tokens.map(processMarkedToken,) : token.text,
+    }
+  } else if (token.type === 'br') {
+    return {
+      Component: Newline,
     }
   } else if (token.type === 'em') {
     return {
@@ -80,6 +102,9 @@ export const processMarkedToken = (token: Token,): SupportedToken => {
     return {
       Component: Heading,
       value: token.tokens.map(processMarkedToken,),
+      props: {
+        level: token.depth,
+      },
     }
   } else if (token.type === 'list') {
     return {
@@ -92,6 +117,9 @@ export const processMarkedToken = (token: Token,): SupportedToken => {
       value: token.tokens.map(processMarkedToken,),
     }
   } else if (token.type === 'paragraph') {
+    if (token.tokens.length === 1 && isImageToken(token.tokens[0],)) {
+      return processMarkedImageToken(token.tokens[0], 'figure',)
+    }
     return {
       Component: Paragraph,
       value: token.tokens.map(processMarkedToken,),
@@ -113,6 +141,8 @@ export const processMarkedToken = (token: Token,): SupportedToken => {
         title: token.title,
       },
     }
+  } else if (isImageToken(token,)) {
+    return processMarkedImageToken(token, 'inline',)
   }
 
   return {
@@ -122,11 +152,20 @@ export const processMarkedToken = (token: Token,): SupportedToken => {
   }
 }
 
+const dedent = (str: string,): string => {
+  const lines = str.split('\n',)
+  const nonEmptyLines = lines.filter((line,) => line.trim().length > 0)
+  if (nonEmptyLines.length === 0) return str
+  const minIndent = Math.min(
+    ...nonEmptyLines.map((line,) => line.match(/^(\s*)/,)?.[1].length ?? 0),
+  )
+  return lines.map((line,) => line.slice(minIndent,)).join('\n',).trim()
+}
+
 export const tokenize = (text?: string,): SupportedToken[] => {
   if (!text) {
     return []
   }
-
-  const foo = marked.lexer(text,).flatMap(processMarkedToken,)
+  const foo = marked.lexer(dedent(text,),).flatMap(processMarkedToken,)
   return foo
 }

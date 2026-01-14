@@ -5,7 +5,7 @@ import { NonEmptyString, } from '$lib/utils/arktype.ts'
 import { error, } from '@sveltejs/kit'
 
 export const projects = query(() => {
-  return projectsCopy.toSorted((a, b,) => b.date.getTime() - a.date.getTime())
+  return Object.values(projectsCopy,).toSorted((a, b,) => b.date.getTime() - a.date.getTime())
 },)
 
 export const project = query(NonEmptyString, (slug: string,) => {
