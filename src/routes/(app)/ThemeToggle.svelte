@@ -39,7 +39,6 @@
   import System from '~icons/iconoir/apple-imac2021'
   import Dark from '~icons/iconoir/half-moon'
   import Light from '~icons/iconoir/sun-light'
-  import './layout.css'
 
   type Props = Pick<ToggleProps, 'class' | 'style'>
 
