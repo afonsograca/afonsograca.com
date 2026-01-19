@@ -43,7 +43,6 @@
     @page {
       size: A4;
       margin: 0mm;
-      padding: 5mm;
     }
   }
 </style>

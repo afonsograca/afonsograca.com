@@ -2,36 +2,24 @@
   import { asset } from '$app/paths'
   import A4 from '$lib/components/A4/A4.svelte'
   import Text from '$lib/components/Text/Text.svelte'
-  import type { Icon } from '$lib/utils/types.ts'
-  import Github from '~icons/iconoir/github'
+  import { hydratable } from 'svelte'
   import Education from '~icons/iconoir/graduation-cap'
-  import Web from '~icons/iconoir/internet'
-  import Linkedin from '~icons/iconoir/linkedin'
-  import Email from '~icons/iconoir/mail'
-  import Phone from '~icons/iconoir/phone'
   import Profile from '~icons/iconoir/profile-circle'
   import Employment from '~icons/iconoir/suitcase'
-
   import { cvRemote } from '../cv.remote.ts'
+  import Heading from '../Heading.svelte'
+  import Info from '../Info.svelte'
 
   let cv = $derived(cvRemote())
+  let now = hydratable('ag_now', () => new Date())
 </script>
 
-{#snippet section(title: string, Icon: Icon)}
-  <div class="flex flex-row items-center gap-2 pt-4">
-    <Icon class="size-5 mb-1 shrink-0 text-black-l1" />
-    <Text type="title1" class="text-black-l1">{title}</Text>
-  </div>
-{/snippet}
+<svelte:head>
+  <title>{cv.current?.name} {now.getFullYear().toString()} CV - Simple</title>
+</svelte:head>
 
-{#snippet info(Icon: Icon, text: string)}
-  <div class="flex flex-row items-center gap-1">
-    <Icon class="size-4 text-black-l1" />
-    <Text type="bodySmall" class="text-black-l1" inline>{text}</Text>
-  </div>
-{/snippet}
 {#await cv then cv}
-  <A4>
+  <A4 class="print:p-[13mm]">
     <div class="flex flex-row gap-4 pb-4 mb-4 border-black-l1 border-b-2">
       <enhanced:img
         src={asset('/images/cv/photo.jpg')}
@@ -42,17 +30,17 @@
         <Text type="largeTitle" class="text-black-l1">{cv.name}</Text>
         <Text type="subhead" class="text-black-l1">{cv.tagline}</Text>
         <div class="flex flex-row flex-wrap gap-x-2">
-          {@render info(Email, cv.email)}
-          {@render info(Phone, cv.phone)}
-          {@render info(Web, cv.website)}
-          {@render info(Linkedin, cv.linkedin)}
-          {@render info(Github, cv.github)}
+          <Info type="email" text={cv.email} />
+          <Info type="phone" text={cv.phone} />
+          <Info type="website" text={cv.website} />
+          <Info type="linkedin" text={cv.linkedin} />
+          <Info type="github" text={cv.github} />
         </div>
       </div>
     </div>
-    {@render section('Profile', Profile)}
+    <Heading title="Profile" Icon={Profile} />
     <Text type="bodySmall" class="text-black-l1">{cv.profile}</Text>
-    {@render section('Employment History', Employment)}
+    <Heading title="Employment History" Icon={Employment} />
     <div class="flex flex-col gap-2">
       {#each cv.employmentHistory as employment, index (index)}
         <div class="flex flex-col gap-0.5">
@@ -81,7 +69,7 @@
         </div>
       {/each}
     </div>
-    {@render section('Education', Education)}
+    <Heading title="Education" Icon={Education} />
     <div class="flex flex-col gap-2">
       {#each cv.education as education, index (index)}
         <div class="flex flex-col gap-0.5">

@@ -5,6 +5,7 @@ interface Education {
   from: Date
   to?: Date
   grade?: string
+  tint: string
 }
 
 interface Employment {
@@ -14,6 +15,7 @@ interface Employment {
   from: Date
   to?: Date
   about?: string[]
+  tint: string
 }
 
 export interface CV {

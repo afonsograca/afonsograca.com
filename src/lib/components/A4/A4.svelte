@@ -12,10 +12,7 @@
 
 <section
   {...props}
-  class={cx(
-    'min-h-[297mm] print:min-h-0 p-8 not-last:break-after-page',
-    className
-  )}
+  class={cx('min-h-[297mm] p-8 not-last:break-after-page', className)}
 >
   {@render children?.()}
 </section>
