@@ -36,16 +36,23 @@
   interface Props {
     type: Type
     text: string
+    size?: 'small' | 'medium'
   }
 
-  let { type, text }: Props = $props()
+  let { type, text, size = 'medium' }: Props = $props()
   let Icon = $derived(typeToIcon(type))
   let prefix = $derived(prefixForType(type))
 </script>
 
 <div class="flex flex-row items-center gap-1">
-  <Icon class="size-4 text-black-l1 mt-1" />
+  <Icon
+    class={[' text-black-l1 mt-1', size === 'small' ? 'size-3' : 'size-4']}
+  />
   <a href={`${prefix}${text}`} target="_blank" rel="noopener noreferrer">
-    <Text type="bodySmall" class="text-black-l1" inline>{text}</Text>
+    <Text
+      type={size === 'small' ? 'legal' : 'bodySmall'}
+      class="text-black-l1"
+      inline>{text}</Text
+    >
   </a>
 </div>

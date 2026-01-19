@@ -96,4 +96,36 @@ export const copy: CV = {
       tint: '#86BC25',
     },
   ],
+  openSourceContributions: [
+    {
+      project: 'React Native QR Code Composer',
+      role: 'Author',
+      description: 'Styled, customizable QR code generator for React Native.',
+      githubUrl: 'https://github.com/afonsograca/react-native-qrcode-composer',
+    },
+    {
+      project: 'Moya',
+      role: 'Contributor',
+      description: 'Network abstraction layer written in Swift.',
+      githubUrl: 'https://github.com/Moya/Moya',
+    },
+  ],
+  talks: [
+    {
+      title: 'Swift, do you even Flux?',
+      date: new Date('2017-09-01',),
+      organizer: 'Pixels Camp',
+      description:
+        'Intro to the unidirectional data flow pattern, covering the basics of how to use Flux and Redux in iOS and sharing my experience in applying it to existing code, its benefits and pitfalls.',
+      url: 'https://speakerdeck.com/player/e5866eb2473240b4ab50efe1710b974a',
+    },
+    {
+      title: 'FRP my Swift',
+      date: new Date('2016-10-07',),
+      organizer: 'Pixels Camp',
+      description:
+        'My experience learning what FRP was, what was the thought process behind it and how using it made my Swift project more concise and easier to understand.',
+      url: 'https://www.youtube.com/watch?v=ysRAws4s6uE&t=1s',
+    },
+  ],
 }

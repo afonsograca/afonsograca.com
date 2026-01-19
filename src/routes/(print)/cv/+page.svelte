@@ -2,7 +2,10 @@
   import { asset } from '$app/paths'
   import A4 from '$lib/components/A4/A4.svelte'
   import Text from '$lib/components/Text/Text.svelte'
+  import { hydratable } from 'svelte'
+  import OpenSource from '~icons/iconoir/code-brackets'
   import Education from '~icons/iconoir/graduation-cap'
+  import Talks from '~icons/iconoir/megaphone'
   import Overview from '~icons/iconoir/profile-circle'
   import Employment from '~icons/iconoir/suitcase'
   import { cvRemote } from './cv.remote.ts'
@@ -10,7 +13,6 @@
   import Info from './Info.svelte'
   import Timeline from './Timeline.svelte'
   import TimelineEntry from './TimelineEntry.svelte'
-  import { hydratable } from 'svelte'
 
   let cv = $derived(cvRemote())
   let now = hydratable('ag_now', () => new Date())
@@ -57,6 +59,13 @@
             <strong>Currently in:</strong>
             {cv.currentLocation}
           </Text>
+          <div class="flex flex-col mt-4">
+            <Info type="email" text={cv.email} />
+            <Info type="phone" text={cv.phone} />
+            <Info type="website" text={cv.website} />
+            <Info type="linkedin" text={cv.linkedin} />
+            <Info type="github" text={cv.github} />
+          </div>
         </div>
       </div>
       <div class="col-span-3">
@@ -114,21 +123,56 @@
         </Timeline>
       </div>
     </div>
-    <div
-      class="flex flex-row bg-grey-l2 mt-4 -mx-8 -mb-8 p-4 gap-10 print:gap-20 justify-between"
-    >
+    <div class="flex flex-row mt-4 -mx-8 -mb-8 p-4 justify-end">
       <enhanced:img
         src={asset('/favicons/favicon.svg')}
         alt="logo"
         class="size-15"
       />
-      <div class="flex flex-row gap-x-4 flex-wrap justify-end">
-        <Info type="email" text={cv.email} />
-        <Info type="phone" text={cv.phone} />
-        <Info type="website" text={cv.website} />
-        <Info type="linkedin" text={cv.linkedin} />
-        <Info type="github" text={cv.github} />
-      </div>
+      <div class="flex flex-row gap-x-4 flex-wrap justify-end"></div>
+    </div>
+  </A4>
+  <A4 class="print:p-[13mm]">
+    <Heading title="Open source contributions" Icon={OpenSource} />
+    <div class="flex flex-col gap-2">
+      {#each cv.openSourceContributions as openSourceContribution, index (index)}
+        <div class="flex flex-col">
+          <Text type="footnote" class="text-black-l1">
+            <strong>{openSourceContribution.project}</strong>
+          </Text>
+          <Text type="caption" class="text-black-l1"
+            >{openSourceContribution.description}</Text
+          >
+          <Text type="legal" class="text-black-l1"
+            ><strong>Role:</strong> {openSourceContribution.role}</Text
+          >
+          <Info
+            type="github"
+            text={openSourceContribution.githubUrl}
+            size="small"
+          />
+        </div>
+      {/each}
+    </div>
+    <Heading title="Talks" Icon={Talks} />
+    <div class="flex flex-col gap-2">
+      {#each cv.talks as talk, index (index)}
+        <div class="flex flex-col">
+          <div class="flex flex-row items-center gap-1">
+            <Text type="footnote" class="text-black-l1">
+              <strong>{talk.title}</strong>
+            </Text>
+            <Text type="caption" class="text-grey-d1"
+              >{talk.date.getFullYear().toString()}</Text
+            >
+          </div>
+          <Text type="caption" class="text-black-l1"
+            ><strong>Organizer:</strong> {talk.organizer}</Text
+          >
+          <Text type="legal" class="text-black-l1">{talk.description}</Text>
+          <Info type="website" text={talk.url} size="small" />
+        </div>
+      {/each}
     </div>
   </A4>
 {/await}

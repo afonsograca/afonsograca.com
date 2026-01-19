@@ -18,6 +18,21 @@ interface Employment {
   tint: string
 }
 
+interface OpenSourceContribution {
+  project: string
+  role: string
+  description: string
+  githubUrl: string
+}
+
+interface Talk {
+  title: string
+  description: string
+  date: Date
+  organizer: string
+  url: string
+}
+
 export interface CV {
   name: string
   tagline: string
@@ -35,4 +50,6 @@ export interface CV {
   interests?: string[]
   education: Education[]
   employmentHistory: Employment[]
+  openSourceContributions: OpenSourceContribution[]
+  talks: Talk[]
 }
