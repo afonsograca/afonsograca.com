@@ -2,7 +2,6 @@ import { env, } from '$env/dynamic/private'
 import { type Handle, redirect, } from '@sveltejs/kit'
 
 export const handle: Handle = async ({ event, resolve, },) => {
-  console.log('>>> handle', event.request.headers.get('host',),)
   const hostname = event.request.headers.get('host',)
   const blockedHosts = env.BLOCKED_HOSTS?.split(',',) ?? []
   const preferredHost = env.PREFERRED_HOST
