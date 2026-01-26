@@ -1,5 +1,5 @@
-import type { RequestHandler, } from '@sveltejs/kit'
-import { projects as projectsCopy, } from '../../lib/copy/projects.ts'
+import { projects as projectsCopy, } from '$lib/copy/projects.ts'
+import type { RequestHandler, } from './$types'
 
 export const GET: RequestHandler = async ({ url, },) => {
   const baseUrl = url.origin
