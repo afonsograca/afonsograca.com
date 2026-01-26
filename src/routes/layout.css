@@ -176,7 +176,6 @@
 
   /* Colors */
   --color-transparent: transparent;
-  --color-inherit: inherit;
   --color-current: currentColor;
 
   --color-black-d1: oklch(
@@ -691,9 +690,95 @@
     1px 0 1px 0 color-mix(in oklch, var(--color-black) 20%, transparent) inset,
     0 2px 0 0 color-mix(in oklch, var(--color-black) 60%, transparent) inset;
 
-  /* Corner radius */
-  --radius-inherit: inherit;
+  --shadow-nav-bar-before: 
+    0 1px 2px color-mix(in oklch, var(--color-black) calc(var(--nav-bar-pseudo-position-lerp)*14%), transparent);
+
+  --shadow-nav-bar-after:
+    inset 0 1px 0 color-mix(in oklch, var(--color-white-l1) calc(var(--nav-bar-pseudo-position-lerp)*18%), transparent),
+    inset 0 -1px 0 color-mix(in oklch, var(--color-black) calc(var(--nav-bar-pseudo-position-lerp)*22%), transparent),
+    inset 0 -10px 16px color-mix(in oklch, var(--color-black) calc(var(--nav-bar-pseudo-position-lerp)*4%), transparent);
+
+  /* Animations */
+  @keyframes nav-bar-position {
+    from {
+      --nav-bar-scroll-position: 0;
+      --nav-bar-scroll-position-lerp: 0;
+    }
+    to {
+      --nav-bar-scroll-position: 1;
+      --nav-bar-scroll-position-lerp: 1;
+    }
+  }
+
+  @keyframes nav-bar-pseudo-position {
+    from {
+      --nav-bar-pseudo-position: 0;
+      --nav-bar-pseudo-position-lerp: 0;
+    }
+    to {
+      --nav-bar-pseudo-position: 1;
+      --nav-bar-pseudo-position-lerp: 1;
+    }
+  }
+}  
+
+@property --nav-bar-scroll-position {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
 }
+
+@property --nav-bar-scroll-position-lerp {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --nav-bar-pseudo-position {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --nav-bar-pseudo-position-lerp {
+  syntax: '<number>';
+  inherits: true;
+  initial-value: 0;
+}
+
+@utility nav-bar-position {
+  animation: 
+    nav-bar-position linear both,
+    nav-bar-pseudo-position linear both;
+  animation-timeline: scroll(root);
+  animation-range: 0px 120px, 80px 120px;
+}
+
+@utility nav-bar-backdrop-light {
+  --nav-bar-backdrop-blur: blur(calc(var(--nav-bar-pseudo-position-lerp) * 8px));
+  --nav-bar-backdrop-saturate: saturate(calc(1 + var(--nav-bar-pseudo-position-lerp) * 0.08));
+  --nav-bar-backdrop-url: url(#nav-bar-displacement);
+  
+  -webkit-backdrop-filter: var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-saturate);
+  backdrop-filter: var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-saturate);
+  
+  /* -webkit-backdrop-filter: var(--nav-bar-backdrop-url) var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-saturate);
+  backdrop-filter: var(--nav-bar-backdrop-url) var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-saturate); */
+}
+
+@utility nav-bar-backdrop-dark {
+  --nav-bar-backdrop-blur: blur(calc(var(--nav-bar-pseudo-position-lerp) * 8px));
+  --nav-bar-backdrop-brightness: brightness(calc(1 + var(--nav-bar-pseudo-position-lerp) * 0.05));
+  --nav-bar-backdrop-saturate: saturate(calc(1 + var(--nav-bar-pseudo-position-lerp) * 0.35));
+  --nav-bar-backdrop-url: url(#nav-bar-displacement);
+
+  -webkit-backdrop-filter: var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-brightness) var(--nav-bar-backdrop-saturate);
+  backdrop-filter: var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-brightness) var(--nav-bar-backdrop-saturate);
+
+  /* -webkit-backdrop-filter: var(--nav-bar-backdrop-url) var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-brightness) var(--nav-bar-backdrop-saturate);
+  backdrop-filter: var(--nav-bar-backdrop-url) var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-brightness) var(--nav-bar-backdrop-saturate); */
+}
+
 
 @custom-variant dark {
   &:where(.scheme-dark *) {

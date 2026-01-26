@@ -9,4 +9,4 @@
 </script>
 
 {@render children?.()}
-<br />
+<span class="block h-lh"></span>

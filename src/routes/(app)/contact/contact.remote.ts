@@ -26,7 +26,7 @@ const escapeHtml = (str: string,) =>
     .replace(/>/g, '&gt;',)
     .replace(/"/g, '&quot;',)
     .replace(/'/g, '&#039;',)
-    .replace(/\n/g, '<br>',)
+    .replace(/\n/g, '<br/>',)
 
 const sendEmail = async (name: string, email: string, message: string,) => {
   if (!env.RESEND_API_KEY || !env.RESEND_FROM_EMAIL || !env.RESEND_TO_ALIAS) {
