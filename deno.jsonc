@@ -26,6 +26,7 @@
     "@eslint/js": "npm:@eslint/js@^9.39.2", // dev
     "@iconify-json/iconoir": "npm:@iconify-json/iconoir@^1.2.10", // dev
     "@playwright/test": "npm:@playwright/test@^1.58.0", // dev
+    "@sentry/sveltekit": "npm:@sentry/sveltekit@^10.36.0",
     "@sveltejs/adapter-node": "npm:@sveltejs/adapter-node@^5.5.2",
     "@sveltejs/enhanced-img": "npm:@sveltejs/enhanced-img@^0.9.3",
     "@sveltejs/kit": "npm:@sveltejs/kit@^2.50.1", // dev
@@ -84,8 +85,11 @@
       "tags": ["recommended"]
     }
   },
-  "allowScripts": {
-    "allow": [],
-    "deny": ["npm:esbuild@0.27.2", "npm:fsevents@2.3.2", "npm:fsevents@2.3.3", "npm:sharp@0.34.5"]
-  }
+  "allowScripts": [
+    "npm:@sentry/cli@2.58.4",
+    "npm:esbuild@0.27.2",
+    "npm:fsevents@2.3.2",
+    "npm:fsevents@2.3.3",
+    "npm:sharp@0.34.5"
+  ]
 }
