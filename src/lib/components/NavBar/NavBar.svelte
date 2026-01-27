@@ -24,13 +24,11 @@
   import Logo from '~icons/assets/logo'
 
   let mobileMenuOpen = $state(false)
-
-  let isReady = $state(false)
   let navBarHeight = $state(0)
-
+  let shouldAnimate = $state(false)
   $effect(() => {
     if (typeof window !== 'undefined') {
-      isReady = true
+      shouldAnimate = true
     }
   })
 </script>
@@ -43,7 +41,9 @@
     bind:clientHeight={navBarHeight}
     class={[
       // Smooth interpolation of the nav bar's properties
-      'sm:transition-[var(--nav-bar-scroll-position-lerp),var(--nav-bar-pseudo-position-lerp)]! sm:ease-out!',
+      shouldAnimate ?
+        'sm:transition-[var(--nav-bar-scroll-position-lerp),var(--nav-bar-pseudo-position-lerp)]! sm:ease-out!'
+      : '',
 
       // Element
       'py-4 flex flex-row justify-center-safe items-center-safe pointer-events-auto',
@@ -172,16 +172,19 @@
   </nav>
   <div
     class={[
-      'fixed inset-x-0 px-4 pt-8 bottom-0 top-(--nav-height) bg-inherit transition-transform! duration-600! ease-out! sm:hidden',
+      'fixed inset-x-0 px-4 pt-8 bottom-0 top-(--nav-height) z-50 bg-inherit transition-transform! duration-600! ease-out! sm:hidden',
       mobileMenuOpen ? 'translate-y-0' : 'translate-y-full',
     ]}
     style={`--nav-height: ${navBarHeight}px`}
   >
-    <div class="flex flex-col gap-4 items-start">
+    <div class="flex flex-col gap-4 items-stretch">
       {#each items as item (item.title)}
         <NavBarItem
           href={item.destination}
-          onclick={() => (mobileMenuOpen = false)}>{item.title}</NavBarItem
+          onclick={() => {
+            console.log('clicked')
+            mobileMenuOpen = false
+          }}>{item.title}</NavBarItem
         >
       {/each}
     </div>
