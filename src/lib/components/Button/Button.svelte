@@ -362,10 +362,16 @@
     ...props
   }: Props = $props()
 
-  const element = props.href ? 'a' : 'button'
+  const { element, ...elementProps } = $derived.by(() => {
+    const element = props.href ? 'a' : 'button'
+    return {
+      element,
+      role: props.role ?? (props.href ? 'link' : 'button'),
+      type: element === 'button' ? type : undefined,
+      ...(props as unknown as SvelteHTMLElements[typeof element]),
+    }
+  })
   const contentsElement = $derived(display === 'inline' ? 'span' : 'div')
-  const role = props.role ?? (props.href ? 'link' : 'button')
-  const htmlProps = props as unknown as SvelteHTMLElements[typeof element]
   let DisplayIcon = $derived(loading ? ProgressIndicator : Icon)
   let target = $derived(
     openInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {},
@@ -374,10 +380,8 @@
 
 <svelte:element
   this={element}
-  {...htmlProps}
-  {role}
+  {...elementProps}
   {onclick}
-  {type}
   class={cx(
     style({
       variant,
