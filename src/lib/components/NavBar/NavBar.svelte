@@ -172,17 +172,18 @@
   </nav>
   <div
     class={[
-      'fixed inset-x-0 px-4 pt-8 bottom-0 top-(--nav-height) z-50 bg-inherit transition-transform! duration-600! ease-out! sm:hidden',
+      'fixed inset-x-0 px-4 pt-8 bottom-0 top-(--nav-height) bg-inherit transition-transform! duration-600! ease-out! sm:hidden',
+      'pointer-events-auto sm:pointer-events-none',
       mobileMenuOpen ? 'translate-y-0' : 'translate-y-full',
     ]}
     style={`--nav-height: ${navBarHeight}px`}
   >
-    <div class="flex flex-col gap-4 items-stretch">
+    <div class="flex flex-col gap-4">
       {#each items as item (item.title)}
         <NavBarItem
           href={item.destination}
+          class="text-start"
           onclick={() => {
-            console.log('clicked')
             mobileMenuOpen = false
           }}>{item.title}</NavBarItem
         >

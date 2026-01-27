@@ -1,9 +1,14 @@
 <script lang="ts">
   import { page } from '$app/state'
   import Button, { type LinkProps } from '$lib/components/Button/Button.svelte'
-  type Props = Pick<LinkProps, 'href' | 'children' | 'onclick'>
+  import type { Snippet } from 'svelte'
 
-  let { href, ...props }: Props = $props()
+  interface Props
+    extends Pick<LinkProps, 'href' | 'class' | 'children' | 'onclick'> {
+    children?: Snippet
+  }
+
+  let { href, children, ...props }: Props = $props()
 
   let isSelected = $derived(href ? page.url.pathname.startsWith(href) : false)
 </script>
@@ -13,4 +18,7 @@
   variant="navigation"
   {...props}
   ariaCurrent={isSelected ? 'page' : undefined}
-></Button>
+  align="start"
+>
+  {@render children?.()}
+</Button>

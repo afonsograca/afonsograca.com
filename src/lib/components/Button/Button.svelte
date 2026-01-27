@@ -59,7 +59,7 @@
         destructive:
           'bg-button-destructive text-white-l1 shadow-colored-button hover:not-disabled:bg-button-destructive-hover active:not-disabled:bg-button-destructive-active active:not-disabled:shadow-colored-button-active disabled:bg-button-destructive-disabled',
         navigation: [
-          'sm:px-6 py-2 relative text-center sm:rounded-full',
+          'sm:px-6 py-2 relative sm:text-center sm:rounded-full',
           'sm:hover:bg-border/50 sm:hover:rounded-full',
           "sm:hover:before:content-[''] sm:hover:before:absolute sm:hover:before:pointer-events-none sm:hover:before:inset-0 sm:hover:before:rounded-full sm:hover:before:shadow-chamfered-light dark:sm:hover:before:shadow-chamfered-dark sm:hover:before:mix-blend-luminosity",
           "sm:active:bg-surface sm:active:before:content-[''] sm:active:before:absolute sm:active:before:pointer-events-none sm:active:before:inset-0 sm:active:before:rounded-full sm:active:before:shadow-concave-light dark:sm:active:before:shadow-concave-dark sm:active:before:mix-blend-luminosity sm:active:before:z-10",
@@ -253,22 +253,29 @@
       },
       display: {
         inline: 'inline-flex',
-        flex: 'flex items-center justify-center-safe',
+        flex: 'flex',
         contents: 'contents',
+      },
+      align: {
+        start: 'justify-start',
+        center: 'justify-center-safe',
+        end: 'justify-end',
       },
       hasAdjacentIcon: {
         true: 'items-center-safe',
         false: 'items-baseline',
       },
-      defaultVariants: {
-        style: 'default',
-        display: 'flex',
-        hasAdjacentIcon: false,
-      },
+    },
+    defaultVariants: {
+      style: 'default',
+      align: 'center',
+      display: 'flex',
+      hasAdjacentIcon: false,
     },
   })
 
   type StyleProps = VariantProps<typeof style>
+  type ContentsStyleProps = VariantProps<typeof contentsStyle>
 
   export interface ButtonStyle
     extends HTMLButtonElement,
@@ -277,6 +284,7 @@
 
   interface BaseProps
     extends Pick<SvelteHTMLElements['div'], 'class'>,
+      Pick<ContentsStyleProps, 'align' | 'display'>,
       StyleProps {
     loading?: boolean
     onclick?: (event: MouseEvent) => void
@@ -296,40 +304,35 @@
       | 'date'
       | 'time'
       | null
-    display?: 'inline' | 'flex' | 'contents'
   }
 
   interface ButtonProps
     extends BaseProps,
-      Partial<
-        Omit<
-          HTMLButtonElement,
-          | 'children'
-          | 'onclick'
-          | 'title'
-          | 'ariaExpanded'
-          | 'ariaCurrent'
-          | 'display'
-          | 'inline'
-        >
+      Omit<
+        SvelteHTMLElements['button'],
+        | 'children'
+        | 'onclick'
+        | 'title'
+        | 'ariaExpanded'
+        | 'ariaCurrent'
+        | 'display'
+        | 'inline'
       > {
     href?: never
     download?: never
   }
   export interface LinkProps
     extends BaseProps,
-      Partial<
-        Omit<
-          HTMLAnchorElement,
-          | 'children'
-          | 'onclick'
-          | 'type'
-          | 'title'
-          | 'ariaExpanded'
-          | 'ariaCurrent'
-          | 'display'
-          | 'inline'
-        >
+      Omit<
+        SvelteHTMLElements['a'],
+        | 'children'
+        | 'onclick'
+        | 'type'
+        | 'title'
+        | 'ariaExpanded'
+        | 'ariaCurrent'
+        | 'display'
+        | 'inline'
       > {
     type?: never
   }
@@ -348,7 +351,7 @@
     variant,
     type = 'submit',
     size = 'medium',
-    display = 'flex',
+    display,
     loading = false,
     Icon,
     LeftIcon,
@@ -359,6 +362,7 @@
     openInNewTab = false,
     ariaExpanded = undefined,
     ariaCurrent = undefined,
+    align,
     ...props
   }: Props = $props()
 
@@ -411,7 +415,8 @@
       this={contentsElement}
       class={contentsStyle({
         style: variant !== 'headless' ? 'default' : 'headless',
-        display,
+        ...(display ? { display } : {}),
+        ...(align ? { align } : {}),
         hasAdjacentIcon: !!LeftIcon || !!RightIcon,
       })}
       class:invisible={loading}
