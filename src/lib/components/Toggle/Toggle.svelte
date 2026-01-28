@@ -1,24 +1,4 @@
 <script module lang="ts">
-  type Value = string | boolean
-  export interface Option<T extends Value = boolean> {
-    value: T
-    Icon?: Icon
-    accentColor?: string
-  }
-  export type Options<T extends Value = boolean> = [
-    Option<T>,
-    Option<T>,
-    ...Option<T>[],
-  ]
-
-  export interface Props<T extends Value = boolean>
-    extends Pick<SvelteHTMLElements['div'], 'class' | 'style'> {
-    options?: Options<T>
-    name?: string
-    value?: Option<T>
-    onChange?: (value: Option<T>) => void
-  }
-
   const defaultOptions: Options = [
     {
       value: false,
@@ -31,52 +11,66 @@
 </script>
 
 <script lang="ts" generics="T extends (string | boolean) = boolean">
-  import type { Icon } from '$lib/utils/types'
-  import type { SvelteHTMLElements } from 'svelte/elements'
+  import { onMount } from 'svelte'
+
+  import type { Options, Props } from './types.svelte.ts'
 
   let {
     options: argOptions = defaultOptions as Options<T>,
     name = crypto.randomUUID(),
     value = $bindable(),
     style,
+    transition = () => ({}),
     ...props
   }: Props<T> = $props()
+  let shouldAnimate = $state(false)
   let options = $derived(
     argOptions.length > 1 ? argOptions : (defaultOptions as Options<T>),
   )
-  let toggleTranslate = $derived.by(() => {
-    const selectedIndex =
-      value ?
-        options.findIndex(
-          (opt) => opt.value.toString() === value?.value.toString(),
-        )
-      : 0
-    return selectedIndex * 3.25 + selectedIndex * 0.125
+  onMount(() => {
+    requestAnimationFrame(() => {
+      shouldAnimate = true
+    })
   })
 </script>
 
 <div
+  transition:transition
   {style}
   class={[
     'relative rounded-full border border-border overflow-hidden bg-border inline-flex flex-row gap-0.5',
-    "before:content-[''] before:absolute before:pointer-events-none before:inset-0 before:rounded-full before:shadow-concave-light dark:before:shadow-concave-dark before:mix-blend-luminosity before:z-10",
+    `before:content-[''] before:absolute before:pointer-events-none before:inset-0 before:rounded-full before:shadow-concave-light dark:before:shadow-concave-dark before:mix-blend-luminosity before:z-10`,
     props.class,
   ]}
 >
   <div
     class={[
-      'absolute h-7 w-13 z-20 rounded-full bg-surface pointer-events-none text-foreground-primary shadow-lip dark:shadow-lip-dark',
-      "before:content-[''] before:absolute before:pointer-events-none before:inset-0 before:rounded-full before:shadow-chamfered-light dark:before:shadow-chamfered-dark before:mix-blend-luminosity",
-      'transition-all! translate-x-(--toggle-translate) duration-300 ease-in-out',
+      'absolute bg-surface rounded-full mix-blend-luminosity',
+      'w-[anchor-size(--toggle-hover)] h-[anchor-size(--toggle-hover)] left-[anchor(--toggle-hover_left)] top-[anchor(--toggle-hover_top)]',
+      shouldAnimate ? 'transition-all! duration-300 ease-in-out' : '',
     ]}
-    style="--toggle-translate: {toggleTranslate}rem"
+  ></div>
+
+  <div
+    class={[
+      'absolute z-20 rounded-full bg-surface pointer-events-none text-foreground-primary shadow-lip dark:shadow-lip-dark',
+      "before:content-[''] before:absolute before:pointer-events-none before:inset-0 before:rounded-full before:shadow-chamfered-light dark:before:shadow-chamfered-dark before:mix-blend-luminosity",
+      'w-[anchor-size(--toggle-checked)] h-[anchor-size(--toggle-checked)] left-[anchor(--toggle-checked_left)] top-[anchor(--toggle-checked_top)]',
+      shouldAnimate ? 'transition-all! duration-300 ease-in-out' : '',
+    ]}
   ></div>
   {#each options as { Icon, value: optionValue }, index (optionValue)}
     {@const isChecked =
       value ? value.value.toString() === optionValue.toString() : false}
     <label
       for={optionValue.toString()}
-      class="relative hover:bg-surface/50 has-checked:hover:bg-transparent cursor-pointer rounded-full h-7 w-13"
+      class={[
+        'relative cursor-pointer rounded-full h-7 w-13',
+        `before:content-[''] before:absolute`,
+        isChecked ?
+          '[anchor-name:--toggle-checked] hover:before:[anchor-name:--toggle-checked,--toggle-hover] before:-inset-1'
+        : 'hover:before:[anchor-name:--toggle-hover] before:inset-y-0 before:left-0 not-last:before:-right-0.5 last:before:right-0',
+      ]}
     >
       {#if Icon}
         <Icon
