@@ -18,7 +18,6 @@
 <script lang="ts">
   import AnimatedMenu from '$lib/assets/AnimatedMenu.svelte'
 
-  import { asset } from '$app/paths'
   import Button from '$lib/components/Button/Button.svelte'
   import NavBarItem from '$lib/components/NavBar/NavBarItem.svelte'
   import Logo from '~icons/assets/logo'
@@ -54,61 +53,6 @@
       `sm:px-[calc(var(--nav-bar-scroll-position-lerp)*24px)]`,
     ]}
   >
-    <svg color-interpolation-filters="sRGB" class="hidden">
-      <defs>
-        <filter id="nav-bar-displacement">
-          <feGaussianBlur
-            in="SourceGraphic"
-            stdDeviation="1"
-            result="blurred_source"
-          />
-          <feImage
-            href={asset('/images/distortion.png')}
-            x="0"
-            y="0"
-            width={768}
-            height={80}
-            result="displacement_map"
-          />
-
-          <feDisplacementMap
-            in="blurred_source"
-            in2="displacement_map"
-            scale="55"
-            xChannelSelector="R"
-            yChannelSelector="G"
-            result="displaced"
-          />
-          <feColorMatrix
-            in="displaced"
-            type="saturate"
-            values="50"
-            result="displaced_saturated"
-          />
-          <feImage
-            href={asset('/images/specular.png')}
-            x="0"
-            y="0"
-            width={768}
-            height={80}
-            result="specular_layer"
-          />
-          <feGaussianBlur
-            in="specular_layer"
-            stdDeviation="1"
-            result="specular_layer_blurred"
-          />
-          <feComposite
-            in="displaced_saturated"
-            in2="specular_layer_blurred"
-            operator="in"
-            result="specular_saturated"
-          />
-          <feBlend in="specular_saturated" in2="displaced" mode="normal" />
-        </filter>
-      </defs>
-    </svg>
-
     <div
       class={[
         'hidden sm:block',
@@ -116,8 +60,7 @@
         'sm:bg-surface/[calc(var(--nav-bar-pseudo-position-lerp)*10%)]',
         'sm:border-border/[calc(var(--nav-bar-pseudo-position-lerp)*15%)]',
         'sm:shadow-nav-bar-before',
-        'sm:nav-bar-backdrop-light',
-        'dark:sm:nav-bar-backdrop-dark',
+        'sm:nav-bar-backdrop-light dark:sm:nav-bar-backdrop-dark',
       ]}
     ></div>
 

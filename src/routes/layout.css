@@ -769,14 +769,10 @@
   --nav-bar-backdrop-saturate: saturate(
     calc(1 + var(--nav-bar-pseudo-position-lerp) * 0.08)
   );
-  --nav-bar-backdrop-url: url(#nav-bar-displacement);
 
   -webkit-backdrop-filter: var(--nav-bar-backdrop-blur)
     var(--nav-bar-backdrop-saturate);
   backdrop-filter: var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-saturate);
-
-  /* -webkit-backdrop-filter: var(--nav-bar-backdrop-url) var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-saturate);
-  backdrop-filter: var(--nav-bar-backdrop-url) var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-saturate); */
 }
 
 @utility nav-bar-backdrop-dark {
@@ -789,15 +785,11 @@
   --nav-bar-backdrop-saturate: saturate(
     calc(1 + var(--nav-bar-pseudo-position-lerp) * 0.35)
   );
-  --nav-bar-backdrop-url: url(#nav-bar-displacement);
 
   -webkit-backdrop-filter: var(--nav-bar-backdrop-blur)
     var(--nav-bar-backdrop-brightness) var(--nav-bar-backdrop-saturate);
   backdrop-filter: var(--nav-bar-backdrop-blur)
     var(--nav-bar-backdrop-brightness) var(--nav-bar-backdrop-saturate);
-
-  /* -webkit-backdrop-filter: var(--nav-bar-backdrop-url) var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-brightness) var(--nav-bar-backdrop-saturate);
-  backdrop-filter: var(--nav-bar-backdrop-url) var(--nav-bar-backdrop-blur) var(--nav-bar-backdrop-brightness) var(--nav-bar-backdrop-saturate); */
 }
 
 @custom-variant dark {
