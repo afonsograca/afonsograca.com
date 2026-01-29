@@ -45,9 +45,9 @@
 >
   <div
     class={[
-      'absolute bg-surface rounded-full mix-blend-luminosity',
-      'w-[anchor-size(--toggle-hover)] h-[anchor-size(--toggle-hover)] left-[anchor(--toggle-hover_left)] top-[anchor(--toggle-hover_top)]',
-      shouldAnimate ? 'transition-all! duration-300 ease-in-out' : '',
+      'absolute bg-surface/80 dark:bg-surface/50 rounded-full mix-blend-luminosity',
+      'w-[calc(anchor-size(--toggle-hover)-0.125rem)] h-[anchor-size(--toggle-hover)] left-[anchor(--toggle-hover_left)] top-[anchor(--toggle-hover_top)]',
+      shouldAnimate ? 'transition-all! duration-300! ease-in-out!' : '',
     ]}
   ></div>
 
@@ -65,11 +65,14 @@
     <label
       for={optionValue.toString()}
       class={[
-        'relative cursor-pointer rounded-full h-7 w-13',
+        'peer relative cursor-pointer rounded-full h-7 w-13',
         `before:content-[''] before:absolute`,
-        isChecked ?
-          '[anchor-name:--toggle-checked] hover:before:[anchor-name:--toggle-checked,--toggle-hover] before:-inset-1'
-        : 'hover:before:[anchor-name:--toggle-hover] before:inset-y-0 before:left-0 not-last:before:-right-0.5 last:before:right-0',
+
+        'has-checked:not-hover:[anchor-name:--toggle-checked]',
+        'has-checked:hover:before:[anchor-name:--toggle-checked,--toggle-hover] has-checked:hover:before:-inset-1',
+
+        'not-peer-hover:has-checked:before:[anchor-name:--toggle-hover] has-checked:not-hover:before:inset-0',
+        'hover:before:[anchor-name:--toggle-hover] before:inset-y-0 before:left-0 before:-right-0.5',
       ]}
     >
       {#if Icon}
