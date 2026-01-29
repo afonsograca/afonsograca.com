@@ -21,10 +21,8 @@
   import { page } from '$app/state'
   import Button from '$lib/components/Button/Button.svelte'
   import Text from '$lib/components/Text/Text.svelte'
-  import Toggle, {
-    type Option,
-    type Options,
-  } from '$lib/components/Toggle/Toggle.svelte'
+  import Toggle from '$lib/components/Toggle/Toggle.svelte'
+  import type { Option, Options } from '$lib/components/Toggle/types.svelte.ts'
   import { SvelteURLSearchParams } from 'svelte/reactivity'
   import { fade } from 'svelte/transition'
   import Prose from '~icons/iconoir/edit'
@@ -32,53 +30,53 @@
   import Pins from '~icons/iconoir/map-pin'
   import Minus from '~icons/iconoir/minus'
   import Plus from '~icons/iconoir/plus'
-  import type { PageProps } from './$types'
   import { getBulletPoints, getPins, getProse } from './about.remote.ts'
   import {
     type Length,
     LENGTH_SEARCH_PARAM,
     type Mode,
     MODE_SEARCH_PARAM,
+    typedSearchParams,
   } from './searchParams.ts'
   import Timeline from './Timeline.svelte'
 
   const searchParams = new SvelteURLSearchParams(page.url.searchParams)
-  let { data }: PageProps = $props()
-  let mode = $derived(data.mode)
-  let length = $derived(data.length)
-  // eslint-disable-next-line @typescript-eslint/no-unsafe-assignment, @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access -- false positive: types resolve correctly via +page.server.ts
+
+  let mode = $derived(typedSearchParams(searchParams).mode)
+  let length = $derived(typedSearchParams(searchParams).length)
+
   let modeOption = $derived(options.find(({ value }) => value === mode))
 
   let prose = $derived(getProse(length))
   let bulletPoints = $derived(getBulletPoints(length))
   let pins = $derived(getPins(length))
 
-  const increaseLength = () => {
-    if (length === 'long') return
-    const newLength: Length = length === 'medium' ? 'long' : 'medium'
-    searchParams.set(LENGTH_SEARCH_PARAM, newLength)
+  const updateSearchParams = () => {
+    // FIXME: https://github.com/sveltejs/eslint-plugin-svelte/issues/1353
+    // eslint-disable-next-line svelte/no-navigation-without-resolve
     void goto(`?${searchParams.toString()}`, {
       replaceState: true,
       noScroll: true,
     })
+  }
+
+  const increaseLength = () => {
+    if (length === 'long') return
+    const newLength: Length = length === 'medium' ? 'long' : 'medium'
+    searchParams.set(LENGTH_SEARCH_PARAM, newLength)
+    updateSearchParams()
   }
 
   const decreaseLength = () => {
     if (length === 'short') return
     const newLength: Length = length === 'medium' ? 'short' : 'medium'
     searchParams.set(LENGTH_SEARCH_PARAM, newLength)
-    void goto(`?${searchParams.toString()}`, {
-      replaceState: true,
-      noScroll: true,
-    })
+    updateSearchParams()
   }
 
   const handleModeChange = (newMode: Option<Mode>) => {
     searchParams.set(MODE_SEARCH_PARAM, newMode.value)
-    void goto(`?${searchParams.toString()}`, {
-      replaceState: true,
-      noScroll: true,
-    })
+    updateSearchParams()
   }
 </script>
 
