@@ -36,7 +36,6 @@
 <div
   class={[
     'bg-background min-h-screen flex flex-col items-stretch',
-    'transition-colors ease-in-out duration-300 [&_:not(path)]:transition-colors [&_:not(path)]:ease-ease-in-out [&_:not(path)]:duration-300',
     'xl:*:max-w-7xl xl:*:mx-auto *:px-4 2xl:*:px-0',
   ]}
 >

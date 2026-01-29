@@ -802,3 +802,9 @@
     }
   }
 }
+
+/* Transition between light and dark themes */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 300ms;
+}

@@ -35,7 +35,7 @@
   const themeToggle = (theme: Theme) => {
     if (!browser) return
 
-    requestAnimationFrame(() => {
+    const applyTheme = () => {
       document.documentElement.classList.toggle(
         'scheme-light',
         theme === 'light',
@@ -45,7 +45,12 @@
         'scheme-light-dark',
         theme === 'system',
       )
-    })
+    }
+    if (document.startViewTransition) {
+      document.startViewTransition(applyTheme)
+    } else {
+      requestAnimationFrame(applyTheme)
+    }
   }
 </script>
 
