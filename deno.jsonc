@@ -38,8 +38,8 @@
     "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.14.0", // dev
     "globals": "npm:globals@^17.2.0",
     "marked": "npm:marked@^17.0.1",
-    "resend": "npm:resend@^6.9.0",
-    "svelte": "npm:svelte@^5.48.3", // dev
+    "resend": "npm:resend@^6.9.1",
+    "svelte": "npm:svelte@^5.49.0", // dev
     "svelte-check": "npm:svelte-check@^4.3.5", // dev
     "svelte-eslint-parser": "npm:svelte-eslint-parser@^1.4.1", // dev
     "tailwind-merge": "npm:tailwind-merge@^3.4.0",
