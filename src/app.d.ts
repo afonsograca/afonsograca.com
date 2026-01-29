@@ -10,6 +10,13 @@ declare global {
     // interface PageState {}
     // interface Platform {}
   }
+
+  interface Window {
+    // Necessary for SvelteKit to work with Rybbit
+    rybbit?: {
+      pageview: () => void,
+    }
+  }
 }
 
 export {}
