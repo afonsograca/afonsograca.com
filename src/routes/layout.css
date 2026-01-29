@@ -758,7 +758,7 @@
     nav-bar-pseudo-position linear both;
   animation-timeline: scroll(root);
   animation-range:
-    0px 120px,
+    0.1px 120px,
     80px 120px;
 }
 

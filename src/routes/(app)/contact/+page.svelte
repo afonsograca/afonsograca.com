@@ -3,12 +3,12 @@
   import Card from '$lib/components/Card/Card.svelte'
   import Text from '$lib/components/Text/Text.svelte'
   import TextField from '$lib/components/TextField/TextField.svelte'
-  import { sendMessageSchema, } from '$lib/schemas/contact.ts'
-  import { bindableValue, } from '$lib/utils/remoteForms'
+  import { sendMessageSchema } from '$lib/schemas/contact.ts'
+  import { bindableValue } from '$lib/utils/remoteForms'
   import Checkmark from '~icons/iconoir/check-circle'
   import Linkedin from '~icons/iconoir/linkedin'
   import Send from '~icons/iconoir/send-diagonal'
-  import { sendMessage, } from './contact.remote.ts'
+  import { sendMessage } from './contact.remote.ts'
 </script>
 
 <Text type="largeTitle" class="pb-4">Want to reach out?</Text>
@@ -20,33 +20,49 @@
     </Text>
 
     <form
-      {...sendMessage.preflight(sendMessageSchema,)}
+      {...sendMessage.preflight(sendMessageSchema)}
       onchange={() => sendMessage.validate()}
       class="relative"
     >
-      <div class={['pt-4 flex flex-col gap-1 transition-opacity!', sendMessage.result?.success ? 'opacity-0' : '',]}>
+      <div
+        class={[
+          'pt-4 flex flex-col gap-1 transition-opacity!',
+          sendMessage.result?.success ? 'opacity-0' : '',
+        ]}
+      >
         <TextField
           name="name"
           label="Name"
-          {...bindableValue(sendMessage.fields.name,)}
-          error={(sendMessage.fields.name.issues()?.length ?? 0) > 0 ? 'Please enter your name' : undefined}
+          {...bindableValue(sendMessage.fields.name)}
+          error={(sendMessage.fields.name.issues()?.length ?? 0) > 0 ?
+            'Please enter your name'
+          : undefined}
         ></TextField>
         <TextField
           name="email"
           label="Email"
           type="email"
-          {...bindableValue(sendMessage.fields.email,)}
-          error={(sendMessage.fields.email.issues()?.length ?? 0) > 0 ? 'Provide a valid email' : undefined}
+          {...bindableValue(sendMessage.fields.email)}
+          error={(sendMessage.fields.email.issues()?.length ?? 0) > 0 ?
+            'Provide a valid email'
+          : undefined}
         ></TextField>
         <TextField
           name="message"
           label="Message"
           multi
           rows={5}
-          {...bindableValue(sendMessage.fields.message,)}
-          error={(sendMessage.fields.message.issues()?.length ?? 0) > 0 ? 'Please enter a message' : undefined}
+          {...bindableValue(sendMessage.fields.message)}
+          error={(sendMessage.fields.message.issues()?.length ?? 0) > 0 ?
+            'Please enter a message'
+          : undefined}
         ></TextField>
-        <Button variant="primary" class="self-end-safe" LeftIcon={Send} loading={!!sendMessage.pending}>Send</Button>
+        <Button
+          variant="primary"
+          class="self-end-safe"
+          LeftIcon={Send}
+          loading={!!sendMessage.pending}>Send</Button
+        >
       </div>
       <div
         class={[
