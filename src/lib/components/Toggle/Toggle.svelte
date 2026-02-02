@@ -25,7 +25,7 @@
   }: Props<T> = $props()
   let shouldAnimate = $state(false)
   let options = $derived(
-    argOptions.length > 1 ? argOptions : (defaultOptions as Options<T>),
+    argOptions.length > 1 ? argOptions : (defaultOptions as Options<T>)
   )
   onMount(() => {
     requestAnimationFrame(() => {
@@ -46,6 +46,7 @@
   <div
     class={[
       'absolute bg-surface/80 dark:bg-surface/50 rounded-full mix-blend-luminosity',
+      'sm:[position-anchor:--toggle-hover]',
       'w-[calc(anchor-size(--toggle-hover)-0.125rem)] h-[anchor-size(--toggle-hover)] left-[anchor(--toggle-hover_left)] top-[anchor(--toggle-hover_top)]',
       shouldAnimate ? 'transition-all! duration-300! ease-in-out!' : '',
     ]}
@@ -55,6 +56,7 @@
     class={[
       'absolute z-20 rounded-full bg-surface pointer-events-none text-foreground-primary shadow-lip dark:shadow-lip-dark',
       "before:content-[''] before:absolute before:pointer-events-none before:inset-0 before:rounded-full before:shadow-chamfered-light dark:before:shadow-chamfered-dark before:mix-blend-luminosity",
+      'sm:[position-anchor:--toggle-checked]',
       'w-[anchor-size(--toggle-checked)] h-[anchor-size(--toggle-checked)] left-[anchor(--toggle-checked_left)] top-[anchor(--toggle-checked_top)]',
       shouldAnimate ? 'transition-all! duration-300 ease-in-out' : '',
     ]}

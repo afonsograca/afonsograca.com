@@ -25,12 +25,22 @@
   let mobileMenuOpen = $state(false)
   let navBarHeight = $state(0)
   let shouldAnimate = $state(false)
+  let isScrolling = $state(false)
   $effect(() => {
     if (typeof window !== 'undefined') {
       shouldAnimate = true
     }
   })
 </script>
+
+<svelte:window
+  onscroll={() => {
+    isScrolling = true
+  }}
+  onscrollend={() => {
+    isScrolling = false
+  }}
+/>
 
 <div
   class="sticky top-0 z-50 w-full bg-inherit sm:bg-transparent pointer-events-none
@@ -41,7 +51,7 @@
     class={[
       // Smooth interpolation of the nav bar's properties
       shouldAnimate ?
-        'sm:transition-[var(--nav-bar-scroll-position-lerp),var(--nav-bar-pseudo-position-lerp)]! sm:ease-out!'
+        'sm:transition-[--nav-bar-scroll-position-lerp,--nav-bar-pseudo-position-lerp] sm:duration-150 sm:ease-linear'
       : '',
 
       // Element
@@ -93,10 +103,44 @@
     </div>
     <div>
       <div
-        class="hidden sm:flex flex-row gap-4 justify-around items-center-safe flex-nowrap isolate"
+        class={[
+          'group/nav-bar-items',
+          'sm:isolate sm:relative hidden sm:flex',
+          'flex-row gap-4 justify-around items-center-safe flex-nowrap',
+        ]}
       >
+        <div
+          class={[
+            'hidden sm:block sm:absolute',
+            'sm:bg-border/80 dark:sm:bg-border/40 sm:rounded-full',
+            'sm:[position-anchor:--nav-bar-item-hover]',
+            'sm:w-[calc(anchor-size(--nav-bar-item-hover)-1rem)] sm:h-[calc(anchor-size(--nav-bar-item-hover)-0.25rem)]',
+            'sm:left-[calc(anchor(--nav-bar-item-hover_left)+0.5rem)] sm:top-[calc(anchor(--nav-bar-item-hover_top)+0.125rem)]',
+            shouldAnimate && !isScrolling ?
+              'sm:transition-[left,width] sm:duration-300 sm:ease-in-out'
+            : '',
+          ]}
+        ></div>
+        <div
+          class={[
+            'hidden sm:block sm:absolute',
+            'sm:bg-border sm:rounded-full',
+            `sm:before:content-[''] sm:before:absolute sm:before:pointer-events-none sm:before:inset-0 sm:before:rounded-full`,
+            'sm:before:shadow-concave-light dark:sm:before:shadow-concave-dark sm:before:mix-blend-luminosity',
+
+            'sm:[position-anchor:--nav-bar-item-selected]',
+            'sm:w-[calc(anchor-size(--nav-bar-item-selected)-1rem)] sm:h-[calc(anchor-size(--nav-bar-item-selected)-0.25rem)]',
+            'sm:left-[calc(anchor(--nav-bar-item-selected_left)+0.5rem)] sm:top-[calc(anchor(--nav-bar-item-selected_top)+0.125rem)]',
+
+            shouldAnimate && !isScrolling ?
+              'sm:transition-[left,width] sm:duration-300 sm:ease-in-out'
+            : '',
+          ]}
+        ></div>
         {#each items as item (item.title)}
-          <NavBarItem href={item.destination}>{item.title}</NavBarItem>
+          <NavBarItem href={item.destination} align="center"
+            >{item.title}</NavBarItem
+          >
         {/each}
       </div>
     </div>
@@ -115,7 +159,7 @@
   </nav>
   <div
     class={[
-      'fixed inset-x-0 px-4 pt-8 bottom-0 top-(--nav-height) bg-inherit transition-transform! duration-600! ease-out! sm:hidden',
+      'fixed inset-x-0 px-4 pt-8 bottom-0 top-(--nav-height) bg-inherit transition-transform duration-600 ease-out sm:hidden',
       'pointer-events-auto sm:pointer-events-none',
       mobileMenuOpen ? 'translate-y-0' : 'translate-y-full',
     ]}
