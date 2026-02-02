@@ -82,6 +82,7 @@
         variant="tertiary"
         display="inline"
         href="https://www.linkedin.com/in/afonsograca/"
+        external
         openInNewTab
         LeftIcon={Linkedin}
       >

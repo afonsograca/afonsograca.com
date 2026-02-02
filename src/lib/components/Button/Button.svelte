@@ -9,7 +9,7 @@
 
   const textType = (
     variant?: string,
-    size?: string,
+    size?: string
   ): TypographyProps['type'] => {
     if (variant === 'navigation') return 'navigation'
     if (size === 'large') return 'buttonLarge'
@@ -320,6 +320,7 @@
       > {
     href?: never
     download?: never
+    external?: never
   }
   export interface LinkProps
     extends BaseProps,
@@ -334,6 +335,7 @@
         | 'display'
         | 'inline'
       > {
+    external?: boolean
     type?: never
   }
 </script>
@@ -363,6 +365,7 @@
     ariaExpanded = undefined,
     ariaCurrent = undefined,
     align,
+    external,
     ...props
   }: Props = $props()
 
@@ -377,9 +380,19 @@
   })
   const contentsElement = $derived(display === 'inline' ? 'span' : 'div')
   let DisplayIcon = $derived(loading ? ProgressIndicator : Icon)
-  let target = $derived(
-    openInNewTab ? { target: '_blank', rel: 'noopener noreferrer' } : {},
-  )
+  let linkRelatedProps = $derived.by(() => {
+    let relationships: string[] = []
+    if (external) {
+      relationships.push('external')
+    }
+    if (openInNewTab) {
+      relationships.push('noopener', 'noreferrer')
+    }
+    return {
+      ...(openInNewTab ? { target: '_blank' } : ''),
+      ...(relationships.length > 0 ? { rel: relationships.join(' ') } : {}),
+    }
+  })
 </script>
 
 <svelte:element
@@ -394,10 +407,10 @@
       hasAdjacentIcon: !!LeftIcon || !!RightIcon,
       iconOnly: Icon ? true : false,
       class: props.class,
-    }),
+    })
   )}
   title={tooltip}
-  {...target}
+  {...linkRelatedProps}
   aria-expanded={ariaExpanded}
   aria-current={ariaCurrent}
 >

@@ -47,7 +47,12 @@
     ></Button>
     <div class="inline-flex flex-row flex-wrap gap-2">
       {#if project.url}
-        <Button variant="tertiary" Icon={Globe} href={project.url} openInNewTab
+        <Button
+          variant="tertiary"
+          Icon={Globe}
+          href={project.url}
+          openInNewTab
+          external
         ></Button>
       {/if}
       {#if project.githubUrl}
@@ -56,6 +61,7 @@
           Icon={Github}
           href={project.githubUrl}
           openInNewTab
+          external
         ></Button>
       {/if}
     </div>
