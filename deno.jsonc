@@ -25,8 +25,8 @@
     "@deno/vite-plugin": "npm:@deno/vite-plugin@^1.0.6",
     "@eslint/js": "npm:@eslint/js@^9.39.2", // dev
     "@iconify-json/iconoir": "npm:@iconify-json/iconoir@^1.2.10", // dev
-    "@playwright/test": "npm:@playwright/test@^1.58.0", // dev
-    "@sentry/sveltekit": "npm:@sentry/sveltekit@^10.37.0",
+    "@playwright/test": "npm:@playwright/test@^1.58.1", // dev
+    "@sentry/sveltekit": "npm:@sentry/sveltekit@^10.38.0",
     "@sveltejs/adapter-node": "npm:@sveltejs/adapter-node@^5.5.2",
     "@sveltejs/enhanced-img": "npm:@sveltejs/enhanced-img@^0.9.3",
     "@sveltejs/kit": "npm:@sveltejs/kit@^2.50.1", // dev
@@ -36,11 +36,11 @@
     "cva": "npm:cva@^1.0.0-beta.4",
     "eslint": "npm:eslint@^9.39.2", // dev
     "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.14.0", // dev
-    "globals": "npm:globals@^17.2.0",
+    "globals": "npm:globals@^17.3.0",
     "marked": "npm:marked@^17.0.1",
     "resend": "npm:resend@^6.9.1",
-    "svelte": "npm:svelte@^5.49.0", // dev
-    "svelte-check": "npm:svelte-check@^4.3.5", // dev
+    "svelte": "npm:svelte@^5.49.1", // dev
+    "svelte-check": "npm:svelte-check@^4.3.6", // dev
     "svelte-eslint-parser": "npm:svelte-eslint-parser@^1.4.1", // dev
     "tailwind-merge": "npm:tailwind-merge@^3.4.0",
     "tailwindcss": "npm:tailwindcss@^4.1.18", // dev
