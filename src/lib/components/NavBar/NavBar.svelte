@@ -17,13 +17,12 @@
 
 <script lang="ts">
   import AnimatedMenu from '$lib/assets/AnimatedMenu.svelte'
-
   import Button from '$lib/components/Button/Button.svelte'
   import NavBarItem from '$lib/components/NavBar/NavBarItem.svelte'
   import Logo from '~icons/assets/logo'
 
+  let mobileMenu: HTMLElement
   let mobileMenuOpen = $state(false)
-  let navBarHeight = $state(0)
   let shouldAnimate = $state(false)
   let isScrolling = $state(false)
   $effect(() => {
@@ -31,6 +30,12 @@
       shouldAnimate = true
     }
   })
+  const toggleMobileMenu = (event: ToggleEvent) => {
+    mobileMenuOpen = event.newState === 'open'
+  }
+  const closeMobileMenu = () => {
+    mobileMenu?.hidePopover()
+  }
 </script>
 
 <svelte:window
@@ -43,11 +48,14 @@
 />
 
 <div
-  class="sticky top-0 z-50 w-full bg-inherit sm:bg-transparent pointer-events-none
-  sm:nav-bar-position"
+  class={[
+    'sticky top-0 z-50 w-full bg-inherit',
+    'sm:bg-transparent pointer-events-none sm:nav-bar-position',
+    '[anchor-name:--nav-bar-top-bar] sm:[anchor-name:none]',
+  ]}
 >
   <nav
-    bind:clientHeight={navBarHeight}
+    aria-label="Desktop menu"
     class={[
       // Smooth interpolation of the nav bar's properties
       shouldAnimate ?
@@ -96,7 +104,7 @@
         variant="headless"
         href="/"
         class="hover:scale-105 transition-[scale]!"
-        onclick={() => (mobileMenuOpen = false)}
+        onclick={closeMobileMenu}
       >
         <Logo></Logo>
       </Button>
@@ -146,35 +154,38 @@
     </div>
     <div class="ml-auto">
       <div class="block sm:hidden">
-        <Button
-          variant="headless"
-          onclick={() => (mobileMenuOpen = !mobileMenuOpen)}
-          ariaExpanded={mobileMenuOpen}
-        >
+        <Button variant="headless" popovertarget="mobile-menu">
           <AnimatedMenu bind:open={mobileMenuOpen} class="size-8"
           ></AnimatedMenu>
         </Button>
       </div>
     </div>
   </nav>
-  <div
-    class={[
-      'fixed inset-x-0 px-4 pt-8 bottom-0 top-(--nav-height) bg-inherit transition-transform duration-600 ease-out sm:hidden',
-      'pointer-events-auto sm:pointer-events-none',
-      mobileMenuOpen ? 'translate-y-0' : 'translate-y-full',
-    ]}
-    style={`--nav-height: ${navBarHeight}px`}
-  >
-    <div class="flex flex-col gap-4">
-      {#each items as item (item.title)}
-        <NavBarItem
-          href={item.destination}
-          class="text-start"
-          onclick={() => {
-            mobileMenuOpen = false
-          }}>{item.title}</NavBarItem
-        >
-      {/each}
-    </div>
-  </div>
 </div>
+<nav
+  bind:this={mobileMenu}
+  popover
+  id="mobile-menu"
+  aria-label="Mobile menu"
+  ontoggle={toggleMobileMenu}
+  class={[
+    'sm:hidden',
+    '[position-anchor:--nav-bar-top-bar] sm:[position-anchor:none]',
+    'fixed size-auto inset-x-0 bottom-0 top-[anchor(--nav-bar-top-bar_bottom)]',
+    'bg-inherit px-4 pt-8 z-100 pointer-events-auto sm:pointer-events-none',
+    'starting:open:translate-y-full translate-y-full',
+    'open:flex open:translate-y-0',
+    'flex-col gap-4',
+    'transition-[display,overlay,translate] transition-discrete duration-600 ease-out',
+  ]}
+>
+  {#each items as item (item.title)}
+    <NavBarItem
+      href={item.destination}
+      class="text-start"
+      onclick={closeMobileMenu}
+    >
+      {item.title}
+    </NavBarItem>
+  {/each}
+</nav>
