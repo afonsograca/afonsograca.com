@@ -28,8 +28,8 @@
     "@playwright/test": "npm:@playwright/test@^1.58.1", // dev
     "@sentry/sveltekit": "npm:@sentry/sveltekit@^10.38.0",
     "@sveltejs/adapter-node": "npm:@sveltejs/adapter-node@^5.5.2",
-    "@sveltejs/enhanced-img": "npm:@sveltejs/enhanced-img@^0.9.3",
-    "@sveltejs/kit": "npm:@sveltejs/kit@^2.50.1", // dev
+    "@sveltejs/enhanced-img": "npm:@sveltejs/enhanced-img@^0.10.0",
+    "@sveltejs/kit": "npm:@sveltejs/kit@^2.50.2", // dev
     "@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@^6.2.4", // dev
     "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.1.18", // dev
     "arktype": "npm:arktype@^2.1.29",
