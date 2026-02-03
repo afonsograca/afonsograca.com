@@ -3,12 +3,16 @@
   import Card from '$lib/components/Card/Card.svelte'
   import Text from '$lib/components/Text/Text.svelte'
   import TextField from '$lib/components/TextField/TextField.svelte'
-  import { sendMessageSchema } from '$lib/schemas/contact.ts'
   import { bindableValue } from '$lib/utils/remoteForms'
   import Checkmark from '~icons/iconoir/check-circle'
   import Linkedin from '~icons/iconoir/linkedin'
   import Send from '~icons/iconoir/send-diagonal'
-  import { sendMessage } from './contact.remote.ts'
+  import { sendMessage as _sendMessage } from './contact.remote.ts'
+
+  // FIXME: This workaround is necessary until this issue is fixed:
+  // https://github.com/sveltejs/kit/issues/14802
+  const id = $props.id()
+  let sendMessage = _sendMessage.for(id)
 </script>
 
 <Text type="largeTitle" class="pb-4">Want to reach out?</Text>
@@ -19,11 +23,7 @@
       Got something on your mind or just want to say hi? Drop me a message.
     </Text>
 
-    <form
-      {...sendMessage.preflight(sendMessageSchema)}
-      onchange={() => sendMessage.validate()}
-      class="relative"
-    >
+    <form {...sendMessage} class="relative">
       <div
         class={[
           'pt-4 flex flex-col gap-1 transition-opacity!',
@@ -58,6 +58,7 @@
           : undefined}
         ></TextField>
         <Button
+          type="submit"
           variant="primary"
           class="self-end-safe"
           LeftIcon={Send}
