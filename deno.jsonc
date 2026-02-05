@@ -39,7 +39,7 @@
     "globals": "npm:globals@^17.3.0",
     "marked": "npm:marked@^17.0.1",
     "resend": "npm:resend@^6.9.1",
-    "svelte": "npm:svelte@^5.49.1", // dev
+    "svelte": "npm:svelte@^5.49.2", // dev
     "svelte-check": "npm:svelte-check@^4.3.6", // dev
     "svelte-eslint-parser": "npm:svelte-eslint-parser@^1.4.1", // dev
     "tailwind-merge": "npm:tailwind-merge@^3.4.0",
