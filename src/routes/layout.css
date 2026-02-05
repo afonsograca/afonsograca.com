@@ -604,78 +604,115 @@
   --shadow-lip-dark: 0 1px 0 0
     color-mix(in oklch, var(--color-white-l1) 10%, transparent);
 
-  --shadow-chamfered-light:
-    0.0625rem 0rem 0rem 0rem
+  --shadow-chamfered-light: 0.0625rem 0rem 0rem 0rem
       color-mix(in oklch, var(--color-black) 13%, transparent) inset,
-    -0.0625rem 0rem 0rem 0rem
-      color-mix(in oklch, var(--color-black) 13%, transparent) inset,
-    0rem -0.0625rem 0rem 0rem
-      color-mix(in oklch, var(--color-black) 17%, transparent) inset,
+    -0.0625rem 0rem 0rem 0rem color-mix(
+        in oklch,
+        var(--color-black) 13%,
+        transparent
+      ) inset,
+    0rem -0.0625rem 0rem 0rem color-mix(
+        in oklch,
+        var(--color-black) 17%,
+        transparent
+      ) inset,
     0rem 0.0625rem 0rem 0rem
       color-mix(in oklch, var(--color-grey-l1) 50%, transparent) inset;
 
-  --shadow-chamfered-dark:
-    0.0625rem 0rem 0rem 0rem
+  --shadow-chamfered-dark: 0.0625rem 0rem 0rem 0rem
       color-mix(in oklch, var(--color-black) 13%, transparent) inset,
-    -0.0625rem 0rem 0rem 0rem
-      color-mix(in oklch, var(--color-black) 26%, transparent) inset,
-    0rem -0.0625rem 0rem 0rem
-      color-mix(in oklch, var(--color-black) 34%, transparent) inset,
+    -0.0625rem 0rem 0rem 0rem color-mix(
+        in oklch,
+        var(--color-black) 26%,
+        transparent
+      ) inset,
+    0rem -0.0625rem 0rem 0rem color-mix(
+        in oklch,
+        var(--color-black) 34%,
+        transparent
+      ) inset,
     0rem 0.0625rem 0rem 0rem
       color-mix(in oklch, var(--color-grey-d3) 50%, transparent) inset;
 
-  --shadow-concave-light:
-    -0.0625rem 0rem 0.0625rem 0rem
+  --shadow-concave-light: -0.0625rem 0rem 0.0625rem 0rem
       color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
     0.0625rem 0rem 0.0625rem 0rem
       color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
     0rem 0.125rem 0.0625rem 0rem
       color-mix(in oklch, var(--color-black) 20%, transparent) inset;
 
-  --shadow-concave-dark:
-    -0.0625rem 0rem 0.0625rem 0rem
+  --shadow-concave-dark: -0.0625rem 0rem 0.0625rem 0rem
       color-mix(in oklch, var(--color-black) 25%, transparent) inset,
     0.0625rem 0rem 0.0625rem 0rem
       color-mix(in oklch, var(--color-black) 25%, transparent) inset,
     0rem 0.125rem 0.0625rem 0rem
       color-mix(in oklch, var(--color-black) 40%, transparent) inset;
 
-  --shadow-button-light:
-    0 -1px 0 1px color-mix(in oklch, oklch(0 0 0) 80%, transparent) inset,
+  /* --shadow-button-light: 0 -1px 0 1px color-mix(
+        in oklch,
+        oklch(0 0 0) 80%,
+        transparent
+      ) inset,
     0 0 0 1px var(--color-black-l1) inset,
     0 0.5px 0 1.5px color-mix(in oklch, var(--color-white-l1) 25%, transparent)
       inset;
-  --shadow-button-dark:
-    0 -1px 0 1px color-mix(in oklch, var(--color-black-d1) 80%, transparent)
-      inset,
+  --shadow-button-dark: 0 -1px 0 1px color-mix(
+        in oklch,
+        var(--color-black-d1) 80%,
+        transparent
+      ) inset,
     0 0 0 1px var(--color-black-l1) inset,
     0 0.5px 0 1.5px color-mix(in oklch, var(--color-white-l1) 25%, transparent)
       inset;
-  --shadow-primary-button-active:
-    -1px 0 1px 0 oklch(0 0 0) inset, 1px 0 1px 0 oklch(0 0 0) inset,
-    0 3px 1px 0 oklch(0 0 0) inset;
+  --shadow-primary-button-active: -1px 0 1px 0 oklch(0 0 0) inset,
+    1px 0 1px 0 oklch(0 0 0) inset, 0 3px 1px 0 oklch(0 0 0) inset;
 
-  --shadow-button-active-light:
-    -1px 0 1px 0 color-mix(in oklch, var(--color-black) 12.2%, transparent)
-      inset,
+  --shadow-button-active-light: -1px 0 1px 0
+      color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
     1px 0 1px 0 color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
     0 3px 1px 0 color-mix(in oklch, var(--color-black) 20%, transparent) inset;
 
-  --shadow-button-active-dark:
-    -1px 0 1px 0 color-mix(in oklch, var(--color-black) 32.2%, transparent)
-      inset,
+  --shadow-button-active-dark: -1px 0 1px 0
+      color-mix(in oklch, var(--color-black) 32.2%, transparent) inset,
     1px 0 1px 0 color-mix(in oklch, var(--color-black) 32.2%, transparent) inset,
     0 3px 1px 0 color-mix(in oklch, var(--color-black) 60%, transparent) inset;
 
-  --shadow-colored-button:
-    0 -1px 0 1px color-mix(in oklch, var(--color-black) 30%, transparent) inset,
+  --shadow-colored-button: 0 -1px 0 1px color-mix(
+        in oklch,
+        var(--color-black) 30%,
+        transparent
+      ) inset,
     0 0 0 1px color-mix(in oklch, var(--color-black-l1) 30%, transparent) inset,
     0 0.5px 0 1.5px color-mix(in oklch, var(--color-white-l1) 30%, transparent)
       inset;
-  --shadow-colored-button-active:
-    -1px 0 1px 0 color-mix(in oklch, var(--color-black) 20%, transparent) inset,
+  --shadow-colored-button-active: -1px 0 1px 0
+      color-mix(in oklch, var(--color-black) 20%, transparent) inset,
     1px 0 1px 0 color-mix(in oklch, var(--color-black) 20%, transparent) inset,
-    0 2px 0 0 color-mix(in oklch, var(--color-black) 60%, transparent) inset;
+    0 2px 0 0 color-mix(in oklch, var(--color-black) 60%, transparent) inset; */
+
+  --shadow-primary-button: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent,
+    inset 0 0 0 0 transparent, inset 0 0 0 0 transparent,
+    inset 0 20px 23px -2px color-mix(in oklch, var(--color-white-l1) 15%, transparent),
+    0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent;
+
+  --shadow-primary-button-hover: inset 0 0 0 0 transparent,
+    inset 0 0 0 0 transparent, inset 0 0 0 0 transparent,
+    inset 0 0 0 0 transparent,
+    inset 0 -20px 23px -2px
+      color-mix(in oklch, var(--color-white-l1) 15%, transparent),
+    0 1.5px 1.5px -1.5px color-mix(in oklch, oklch(0 0 0) 75%, transparent),
+    0 2.5px 0.5px -0.25px var(--color-black-l1),
+    0 3px 0 -0.25px color-mix(in oklch, oklch(0 0 0) 95%, transparent);
+
+  --shadow-primary-button-active: inset 0 3px 0.5px 0
+      color-mix(in oklch, oklch(0 0 0) 75%, transparent),
+    inset 0 -0.5px 0.5px 0.5px color-mix(in oklch, oklch(0 0 0) 50%, transparent),
+    inset 0 4px 3px 0 color-mix(in oklch, var(--color-black) 50%, transparent),
+    inset 0 2px 2px 0
+      color-mix(in oklch, var(--color-white-l1) 15%, transparent),
+    inset 0 -23px 23px -23px
+      color-mix(in oklch, var(--color-white-l1) 15%, transparent),
+    0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent;
 
   --shadow-nav-bar-before: 0 1px 2px
     color-mix(
@@ -684,25 +721,16 @@
       transparent
     );
 
-  --shadow-nav-bar-after:
-    inset 0 1px 0
+  --shadow-nav-bar-after: inset 0 1px 0
       color-mix(
         in oklch,
         var(--color-white-l1) calc(var(--nav-bar-pseudo-position-lerp) * 18%),
         transparent
       ),
-    inset 0 -1px 0
-      color-mix(
-        in oklch,
-        var(--color-black) calc(var(--nav-bar-pseudo-position-lerp) * 22%),
-        transparent
-      ),
-    inset 0 -10px 16px
-      color-mix(
-        in oklch,
-        var(--color-black) calc(var(--nav-bar-pseudo-position-lerp) * 4%),
-        transparent
-      );
+    inset 0 -1px 0 color-mix(in oklch, var(--color-black)
+          calc(var(--nav-bar-pseudo-position-lerp) * 22%), transparent),
+    inset 0 -10px 16px color-mix(in oklch, var(--color-black)
+          calc(var(--nav-bar-pseudo-position-lerp) * 4%), transparent);
 
   /* Animations */
   @keyframes nav-bar-position {
@@ -753,13 +781,9 @@
 }
 
 @utility nav-bar-position {
-  animation:
-    nav-bar-position linear both,
-    nav-bar-pseudo-position linear both;
+  animation: nav-bar-position linear both, nav-bar-pseudo-position linear both;
   animation-timeline: scroll(root);
-  animation-range:
-    0.1px 120px,
-    80px 120px;
+  animation-range: 0.1px 120px, 80px 120px;
 }
 
 @utility nav-bar-backdrop-light {

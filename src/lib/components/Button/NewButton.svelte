@@ -3,7 +3,10 @@
     variant === 'navigation' ? 'navigation' : 'button'
 
   const style = cva({
-    base: 'group/button relative active:not-disabled:translate-y-px cursor-pointer  disabled:cursor-auto rounded-full',
+    base: [
+      'group/button relative active:not-disabled:translate-y-px cursor-pointer w-fit disabled:cursor-auto rounded-full',
+      'sm:transition-[transform,box-shadow,translate,scale] sm:duration-150 sm:delay-100 sm:ease-linear',
+    ],
     variants: {
       inline: {
         true: 'inline-block',
@@ -29,13 +32,13 @@
         headless: null,
         primary: [
           'not-disabled:bg-black-l1 text-white',
-          'not-disabled:bg-linear-to-b from-black-l1 to-white-l1/15 from-20% to-100%',
-          // 'hover:not-disabled:bg-black',
-          // 'active:not-disabled:bg-black active:not-disabled:shadow-primary-button-active not-disabled:dark:active:bg-linear-to-t',
+          'not-disabled:shadow-primary-button hover:not-disabled:shadow-primary-button-hover',
+          'active:not-disabled:translate-y-[3px] active:not-disabled:scale-98',
+          'active:not-disabled:shadow-primary-button-active',
           'disabled:bg-grey',
         ],
         secondary: [
-          'not-disabled:bg-white-l1 not-disabled:text-black-l1 not-disabled:shadow-button-light dark:not-disabled:shadow-button-dark',
+          'not-disabled:bg-red not-disabled:text-black-l1 not-disabled:shadow-button-light dark:not-disabled:shadow-button-dark',
           'hover:not-disabled:bg-white dark:hover:not-disabled:bg-grey-l2',
           'active:not-disabled:bg-grey-l2 dark:active:not-disabled:bg-grey-l1 active:not-disabled:shadow-button-active-light dark:active:not-disabled:shadow-button-active-dark',
           'disabled:text-white disabled:bg-grey disabled:shadow-button-primary-disabled',
@@ -50,6 +53,11 @@
       },
     },
     compoundVariants: [
+      {
+        variant: ['primary', 'secondary'],
+        class:
+          'sm:not-disabled:hover:rotate-x-25 sm:not-disabled:active:rotate-x-25',
+      },
       {
         iconOnly: false,
         inline: false,
@@ -83,7 +91,7 @@
         collapsible: true,
         variant: ['primary', 'secondary', 'tertiary'],
         class:
-          'pl-3 sm:group-hover/button:pl-1.5 sm:transition-[padding-left] duration-150 delay-100 ease-linear',
+          'pl-3 sm:group-hover/button:pl-1.5 sm:transition-[transform,box-shadow,translate,scale]',
       },
       {
         iconOnly: false,
@@ -110,7 +118,7 @@
         collapsible: true,
         variant: ['primary', 'secondary', 'tertiary'],
         class:
-          'pr-3 sm:group-hover/button:pr-1.5 sm:transition-[padding-right] duration-150 delay-100 ease-linear',
+          'pr-3 sm:group-hover/button:pr-1.5 sm:transition-[transform,box-shadow,translate,scale]',
       },
       {
         iconOnly: false,
