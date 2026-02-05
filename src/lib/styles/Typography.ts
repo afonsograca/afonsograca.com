@@ -71,12 +71,8 @@ export const Typography = cva({
       ],
 
       button: [
-        'font-satoshi text-[12px] font-medium leading-none',
+        'font-satoshi text-[14px] font-medium leading-4',
         'print:text-[10pt] print:leading-tight',
-      ],
-      buttonLarge: [
-        'font-satoshi text-[13px] font-medium leading-none',
-        'print:text-[11pt] print:leading-tight',
       ],
       navigation: [
         'font-josefin text-[36px] sm:text-[20px] font-semibold leading-none translate-y-0.5',
@@ -84,7 +80,7 @@ export const Typography = cva({
       ],
       label: [
         'font-satoshi text-[13px] font-semibold leading-tight',
-        'print:text-[10pt] print:',
+        'print:text-[10pt]',
       ],
 
       code: [
