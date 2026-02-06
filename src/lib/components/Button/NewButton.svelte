@@ -4,8 +4,7 @@
 
   const style = cva({
     base: [
-      'group/button relative active:not-disabled:translate-y-px cursor-pointer w-fit disabled:cursor-auto rounded-full',
-      'sm:transition-[transform,box-shadow,translate,scale] sm:duration-150 sm:delay-100 sm:ease-linear',
+      'group/button relative cursor-pointer w-fit disabled:cursor-auto rounded-full',
     ],
     variants: {
       inline: {
@@ -45,8 +44,9 @@
         ],
         tertiary: [
           'bg-transparent',
-          'hover:not-disabled:bg-white dark:hover:not-disabled:bg-black-l1',
-          'active:not-disabled:bg-grey-l2 dark:active:not-disabled:bg-grey-d3 active:not-disabled:shadow-button-active-light dark:active:not-disabled:shadow-button-active-dark',
+          'hover:not-disabled:bg-white dark:hover:not-disabled:bg-black-l1 hover:not-disabled:scale-102',
+          'active:not-disabled:bg-grey-l2 dark:active:not-disabled:bg-grey-d3 active:not-disabled:scale-98',
+          'sm:transition-[background,scale] sm:duration-150 sm:delay-100 sm:ease-linear',
           'disabled:text-grey',
         ],
         navigation: ['sm:px-6 py-2 relative sm:text-center sm:rounded-full'],
@@ -55,8 +55,10 @@
     compoundVariants: [
       {
         variant: ['primary', 'secondary'],
-        class:
+        class: [
           'sm:not-disabled:hover:rotate-x-25 sm:not-disabled:active:rotate-x-25',
+          'sm:transition-[transform,box-shadow,translate,scale] sm:duration-150 sm:delay-100 sm:ease-linear',
+        ],
       },
       {
         iconOnly: false,
@@ -90,8 +92,25 @@
         rightIcon: false,
         collapsible: true,
         variant: ['primary', 'secondary', 'tertiary'],
-        class:
-          'pl-3 sm:group-hover/button:pl-1.5 sm:transition-[transform,box-shadow,translate,scale]',
+        class: 'pl-3 sm:group-hover/button:pl-1.5',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: true,
+        rightIcon: false,
+        collapsible: true,
+        variant: ['primary', 'secondary'],
+        class: 'sm:transition-[transform,box-shadow,translate,scale]',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: true,
+        rightIcon: false,
+        collapsible: true,
+        variant: 'tertiary',
+        class: 'sm:transition-[transform,background,scale]',
       },
       {
         iconOnly: false,
@@ -117,8 +136,25 @@
         rightIcon: true,
         collapsible: true,
         variant: ['primary', 'secondary', 'tertiary'],
-        class:
-          'pr-3 sm:group-hover/button:pr-1.5 sm:transition-[transform,box-shadow,translate,scale]',
+        class: 'pr-3 sm:group-hover/button:pr-1.5',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: false,
+        rightIcon: true,
+        collapsible: true,
+        variant: ['primary', 'secondary'],
+        class: 'sm:transition-[transform,box-shadow,translate,scale]',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: false,
+        rightIcon: true,
+        collapsible: true,
+        variant: 'tertiary',
+        class: 'sm:transition-[transform,background,scale]',
       },
       {
         iconOnly: false,
