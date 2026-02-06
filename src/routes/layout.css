@@ -43,6 +43,54 @@
 }
 
 @theme {
+  /* Colors */
+  --color-black: oklch(0.2465 0.0171 280.08);
+  --color-black-l1: oklch(0.2867 0.0274 281.54);
+  --color-grey-d3: oklch(0.3674 0.0283 254.61);
+  --color-grey-d2: oklch(0.4165 0 0);
+  --color-grey-d1: oklch(0.5278 0 0);
+  --color-grey: oklch(0.7826 0 0);
+  --color-grey-l1: oklch(0.8699 0 0);
+  --color-grey-l2: oklch(0.931 0 0);
+  --color-white: oklch(0.9702 0 0);
+  --color-white-l1: oklch(0.9851 0 0);
+
+  --color-pink-light: oklch(0.533 0.2197 348.2);
+  --color-pink-dark: oklch(0.5884 0.2412 347.72);
+
+  --color-red: oklch(0.5811 0.2088 23.72);
+
+  --color-orange-light: oklch(0.6454 0.1853 41.42);
+  --color-orange-dark: oklch(0.7536 0.163659 50.4009);
+  --color-orange-burnt: oklch(0.6696 0.1396 47.35);
+
+  --color-yellow-light: oklch(0.7364 0.1508 85.7151);
+  --color-yellow-dark: oklch(0.795 0.1451 83.89);
+
+  --color-green-d1: oklch(0.7431 0.1514 133.86);
+
+  --color-green-light: oklch(0.6271 0.1699 149.21);
+  --color-green-dark: oklch(0.7545 0.1831 151.95);
+
+  --color-teal: oklch(0.6252 0.106 186.67);
+
+  --color-cyan: oklch(0.6511 0.116592 217.4426);
+  --color-cyan-accent-light: oklch(0.6089 0.1109 221.72);
+  --color-cyan-accent-dark: oklch(0.8151 0.0838 202.38);
+
+  --color-blue: oklch(0.5092 0.1912 270.95);
+
+  --color-purple: oklch(0.5841 0.1305 287.44);
+
+  --color-slate: oklch(0.538 0.0377 215.4);
+
+  /* Fonts */
+  --font-josefin: 'Josefin Sans', sans-serif;
+  --font-satoshi: 'Satoshi', sans-serif;
+  --font-commit-mono: 'Commit Mono', monospace;
+}
+
+@theme inline {
   /*
   🎨 TINT/SHADE SCALE GENERATION — OKLCH
   =========================================================
@@ -115,52 +163,52 @@
   --shade-chroma-scale-3: 0.7;
 
   /*  🎨  INTERACTION-STATE COLOR STRATEGY
-    =========================================================
+  =========================================================
 
-    Generates four states — 🔍 hover, ⚡️ active, ✅ selected, 🚫 disabled —
-    from a single OKLCH base token via `color-mix(in oklch, …)`.
+  Generates four states — 🔍 hover, ⚡️ active, ✅ selected, 🚫 disabled —
+  from a single OKLCH base token via `color-mix(in oklch, …)`.
 
-    1️⃣  LIGHT vs DARK RULE ⚫️⚪️
-        • L(base) ≥ 0.60  → tint with ■ black   (shade)
-        • L(base) < 0.60  → tint with □ white   (tint)
+  1️⃣  LIGHT vs DARK RULE ⚫️⚪️
+      • L(base) ≥ 0.60  → tint with ■ black   (shade)
+      • L(base) < 0.60  → tint with □ white   (tint)
 
-    2️⃣  AFFORDANCE TIERS 🏷️
-        🚀  HIGH-affordance • buttons, slider thumbs, check-boxes
-            🔍 hover     = 90 % base + 10 % tint
-            ⚡️ active    = 80 % base + 20 % tint
-            ✅ selected  = 85 % base + 15 % tint
-            🚫 disabled  = 50 % base + 50 % neutral-gray
+  2️⃣  AFFORDANCE TIERS 🏷️
+      🚀  HIGH-affordance • buttons, slider thumbs, check-boxes
+          🔍 hover     = 90 % base + 10 % tint
+          ⚡️ active    = 80 % base + 20 % tint
+          ✅ selected  = 85 % base + 15 % tint
+          🚫 disabled  = 50 % base + 50 % neutral-gray
 
-        🌤️ LOW-affordance • input fills, cards, chips, nav bars
-            🔍 hover     = 98 % base +  2 % tint
-            ⚡️ active    = 96 % base +  4 % tint
-            ✅ selected  = 94 % base +  6 % tint
-            🚫 disabled  = 70 % base + 30 % neutral-gray
+      🌤️ LOW-affordance • input fills, cards, chips, nav bars
+          🔍 hover     = 98 % base +  2 % tint
+          ⚡️ active    = 96 % base +  4 % tint
+          ✅ selected  = 94 % base +  6 % tint
+          🚫 disabled  = 70 % base + 30 % neutral-gray
 
-        • Tint  = □ white for DARK bases, ■ black for LIGHT bases.  
-        • Neutral-gray (disabled) = oklch(<L-of-base> 0 0).
+      • Tint  = □ white for DARK bases, ■ black for LIGHT bases.  
+      • Neutral-gray (disabled) = oklch(<L-of-base> 0 0).
 
-    3️⃣  EXAMPLE — HIGH-affordance token 🚀  (DARK base)
-        --color-red:    oklch(0.58 0.21 24);
-        --color-gray-red:    oklch(0.58 0 0);
+  3️⃣  EXAMPLE — HIGH-affordance token 🚀  (DARK base)
+      --color-red:    oklch(0.58 0.21 24);
+      --color-gray-red:    oklch(0.58 0 0);
 
-        --color-solar-flare-hover:    color-mix(in oklch, var(--color-red) 90%,  white);
-        --color-solar-flare-selected: color-mix(in oklch, var(--color-red) 85%,  white);
-        --color-solar-flare-active:   color-mix(in oklch, var(--color-red) 80%,  white);
-        --color-solar-flare-disabled: color-mix(in oklch, var(--color-red) 70%,  var(--color-gray-red));
+      --color-solar-flare-hover:    color-mix(in oklch, var(--color-red) 90%,  white);
+      --color-solar-flare-selected: color-mix(in oklch, var(--color-red) 85%,  white);
+      --color-solar-flare-active:   color-mix(in oklch, var(--color-red) 80%,  white);
+      --color-solar-flare-disabled: color-mix(in oklch, var(--color-red) 70%,  var(--color-gray-red));
 
-    4️⃣  EXAMPLE — LOW-affordance token 🌤️  (LIGHT base)
-        --field-bg:                 oklch(0.95 0 0);
-        --gray-field-bg:            oklch(0.95 0 0);
+  4️⃣  EXAMPLE — LOW-affordance token 🌤️  (LIGHT base)
+      --field-bg:                 oklch(0.95 0 0);
+      --gray-field-bg:            oklch(0.95 0 0);
 
-        --field-hover:              color-mix(in oklch, var(--field-bg) 97%, black);
-        --field-selected:           color-mix(in oklch, var(--field-bg) 95%, black);
-        --field-active:             color-mix(in oklch, var(--field-bg) 93%, black);
-        --field-disabled:           color-mix(in oklch, var(--field-bg) 90%, var(--gray-field-bg));
+      --field-hover:              color-mix(in oklch, var(--field-bg) 97%, black);
+      --field-selected:           color-mix(in oklch, var(--field-bg) 95%, black);
+      --field-active:             color-mix(in oklch, var(--field-bg) 93%, black);
+      --field-disabled:           color-mix(in oklch, var(--field-bg) 90%, var(--gray-field-bg));
 
-    📝  Duplicate the 8-line recipe for every palette color you expose
-        as a design token.  Re-run contrast tests after any palette change.
-    ========================================================= */
+  📝  Duplicate the 8-line recipe for every palette color you expose
+      as a design token.  Re-run contrast tests after any palette change.
+  ========================================================= */
 
   /* HIGH-affordance mix percentages */
   --hi-hover: 90%;
@@ -182,22 +230,9 @@
     from var(--color-black) calc(l * var(--shade-distribution-factor-1))
       calc(c * var(--shade-chroma-scale-1)) h
   );
-  --color-black: oklch(0.2465 0.0171 280.08);
-  --color-black-l1: oklch(0.2867 0.0274 281.54);
-  --color-grey-d3: oklch(0.3674 0.0283 254.61);
-  --color-grey-d2: oklch(0.4165 0 0);
-  --color-grey-d1: oklch(0.5278 0 0);
-  --color-grey: oklch(0.7826 0 0);
-  --color-grey-l1: oklch(0.8699 0 0);
-  --color-grey-l2: oklch(0.931 0 0);
-  --color-white: rgb(245, 245, 245);
-  --color-white-l1: rgb(250, 250, 250);
 
-  --color-pink-light: oklch(0.533 0.2197 348.2);
-  --color-pink-dark: oklch(0.5884 0.2412 347.72);
   --color-pink: light-dark(var(--color-pink-light), var(--color-pink-dark));
 
-  --color-red: oklch(0.5811 0.2088 23.72);
   --color-red-l1: oklch(
     from var(--color-red) calc(l + (1 - l) * var(--tint-distribution-factor-1))
       calc(c * var(--tint-chroma-scale-1)) h
@@ -223,17 +258,11 @@
       calc(c * var(--shade-chroma-scale-3)) h
   );
 
-  --color-orange-light: oklch(0.6454 0.1853 41.42);
-  --color-orange-dark: oklch(0.7536 0.163659 50.4009);
   --color-orange: light-dark(
     var(--color-orange-light),
     var(--color-orange-dark)
   );
 
-  --color-orange-burnt: oklch(0.6696 0.1396 47.35);
-
-  --color-yellow-light: oklch(0.7364 0.1508 85.7151);
-  --color-yellow-dark: oklch(0.795 0.1451 83.89);
   --color-yellow: light-dark(
     var(--color-yellow-light),
     var(--color-yellow-dark)
@@ -317,10 +346,6 @@
     var(--color-yellow-d3-dark)
   );
 
-  --color-green-d1: oklch(0.7431 0.1514 133.86);
-
-  --color-green-light: oklch(0.6271 0.1699 149.21);
-  --color-green-dark: oklch(0.7545 0.1831 151.95);
   --color-green: light-dark(var(--color-green-light), var(--color-green-dark));
   --color-green-l1-light: oklch(
     from var(--color-green-light)
@@ -401,9 +426,6 @@
     var(--color-green-d3-dark)
   );
 
-  --color-teal: oklch(0.6252 0.106 186.67);
-
-  --color-cyan: oklch(0.6511 0.116592 217.4426);
   --color-cyan-l1: oklch(
     from var(--color-cyan) calc(l + (1 - l) * var(--tint-distribution-factor-1))
       calc(c * var(--tint-chroma-scale-1)) h
@@ -429,18 +451,10 @@
       calc(c * var(--shade-chroma-scale-3)) h
   );
 
-  --color-cyan-accent-light: oklch(0.6089 0.1109 221.72);
-  --color-cyan-accent-dark: oklch(0.8151 0.0838 202.38);
   --color-cyan-accent: light-dark(
     var(--color-cyan-accent-light),
     var(--color-cyan-accent-dark)
   );
-
-  --color-blue: oklch(0.5092 0.1912 270.95);
-
-  --color-purple: oklch(0.5841 0.1305 287.44);
-
-  --color-slate: oklch(0.538 0.0377 215.4);
 
   /* Backgrounds */
   --color-background: light-dark(var(--color-white-l1), var(--color-black));
@@ -593,10 +607,8 @@
     oklch(from var(--color-cyan) l 0 0)
   );
 
-  /* Fonts */
-  --font-josefin: 'Josefin Sans', sans-serif;
-  --font-satoshi: 'Satoshi', sans-serif;
-  --font-commit-mono: 'Commit Mono', monospace;
+  /* Radius */
+  --radius-inherit: inherit;
 
   /* Shadows */
   --shadow-lip: 0 1px 0 0
