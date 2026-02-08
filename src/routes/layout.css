@@ -88,6 +88,9 @@
   --font-josefin: 'Josefin Sans', sans-serif;
   --font-satoshi: 'Satoshi', sans-serif;
   --font-commit-mono: 'Commit Mono', monospace;
+
+  /* Lighting */
+  --lighting-multiplier: 1;
 }
 
 @theme inline {
@@ -607,6 +610,11 @@
     oklch(from var(--color-cyan) l 0 0)
   );
 
+  --color-surface-lighting: light-dark(
+    var(--color-white),
+    var(--color-grey-l2)
+  );
+
   /* Radius */
   --radius-inherit: inherit;
 
@@ -660,34 +668,37 @@
     0rem 0.125rem 0.0625rem 0rem
       color-mix(in oklch, var(--color-black) 40%, transparent) inset;
 
-  /* --shadow-button-light: 0 -1px 0 1px color-mix(
-        in oklch,
-        oklch(0 0 0) 80%,
-        transparent
-      ) inset,
-    0 0 0 1px var(--color-black-l1) inset,
-    0 0.5px 0 1.5px color-mix(in oklch, var(--color-white-l1) 25%, transparent)
-      inset;
-  --shadow-button-dark: 0 -1px 0 1px color-mix(
-        in oklch,
-        var(--color-black-d1) 80%,
-        transparent
-      ) inset,
-    0 0 0 1px var(--color-black-l1) inset,
-    0 0.5px 0 1.5px color-mix(in oklch, var(--color-white-l1) 25%, transparent)
-      inset;
-  --shadow-primary-button-active: -1px 0 1px 0 oklch(0 0 0) inset,
-    1px 0 1px 0 oklch(0 0 0) inset, 0 3px 1px 0 oklch(0 0 0) inset;
+  --shadow-primary-button: inset 0 0 0 0 transparent, inset 0 0 0 0 transparent,
+    inset 0 0 0 0 transparent,
+    inset 0 20px 23px -2px color-mix(in oklch, var(--color-surface-lighting)
+          calc(15% * var(--lighting-multiplier)), transparent),
+    inset 0 -100px 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent,
+    0 0 0 0 transparent;
 
-  --shadow-button-active-light: -1px 0 1px 0
-      color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
-    1px 0 1px 0 color-mix(in oklch, var(--color-black) 12.2%, transparent) inset,
-    0 3px 1px 0 color-mix(in oklch, var(--color-black) 20%, transparent) inset;
+  --shadow-primary-button-hover: inset 0 0 0 0 transparent,
+    inset 0 0 0 0 transparent,
+    inset 0 1px 0 0
+      color-mix(in oklch, var(--color-surface-lighting) 15%, transparent),
+    inset 0 50px 20px -40px color-mix(in oklch, var(--color-surface-lighting)
+          10%, transparent),
+    inset 0 -100px 0 -40px
+      color-mix(
+        in oklch,
+        var(--color-surface-lighting) calc(15% * var(--lighting-multiplier)),
+        transparent
+      ),
+    0 1.5px 1.5px -1.5px color-mix(in oklch, oklch(0 0 0) 75%, transparent),
+    0 2.5px 0.5px -0.25px var(--color-black-l1),
+    0 3px 0 -0.25px color-mix(in oklch, oklch(0 0 0) 95%, transparent);
 
-  --shadow-button-active-dark: -1px 0 1px 0
-      color-mix(in oklch, var(--color-black) 32.2%, transparent) inset,
-    1px 0 1px 0 color-mix(in oklch, var(--color-black) 32.2%, transparent) inset,
-    0 3px 1px 0 color-mix(in oklch, var(--color-black) 60%, transparent) inset;
+  --shadow-primary-button-active: inset 0 3px 0.5px 0
+      color-mix(in oklch, oklch(0 0 0) 75%, transparent),
+    inset 0 -0.5px 0.5px 0.5px color-mix(in oklch, oklch(0 0 0) 50%, transparent),
+    inset 0 4px 3px 0 color-mix(in oklch, var(--color-black) 50%, transparent),
+    inset 0 -2px 2px 0 color-mix(in oklch, var(--color-surface-lighting) 5%, transparent),
+    inset 0 -23px 23px -23px
+      color-mix(in oklch, var(--color-surface-lighting) 25%, transparent),
+    0 0 0 0 transparent, 0 0 0 0 transparent, 0 0 0 0 transparent;
 
   --shadow-colored-button: 0 -1px 0 1px color-mix(
         in oklch,
@@ -836,6 +847,15 @@
     @media (prefers-color-scheme: dark) {
       @slot;
     }
+  }
+}
+
+.scheme-dark {
+  --lighting-multiplier: 0.33;
+}
+@media (prefers-color-scheme: dark) {
+  .scheme-light-dark {
+    --lighting-multiplier: 0.33;
   }
 }
 

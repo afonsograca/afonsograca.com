@@ -34,7 +34,7 @@
           'not-disabled:shadow-primary-button hover:not-disabled:shadow-primary-button-hover',
           'active:not-disabled:translate-y-[3px] active:not-disabled:scale-98',
           'active:not-disabled:shadow-primary-button-active',
-          'disabled:bg-grey',
+          'disabled:bg-grey dark:disabled:bg-grey-d2',
         ],
         secondary: [
           'not-disabled:bg-red not-disabled:text-black-l1 not-disabled:shadow-button-light dark:not-disabled:shadow-button-dark',
