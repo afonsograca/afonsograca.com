@@ -21,17 +21,12 @@
     ]}
   >
     {#if page.route.id === '/(print)/cv'}
-      <Button
-        variant="secondary"
-        size="large"
-        href={resolve('/(print)/cv/simple')}>Go to simple CV</Button
+      <Button variant="secondary" href={resolve('/(print)/cv/simple')}
+        >Go to simple CV</Button
       >
     {/if}
-    <Button
-      variant="primary"
-      size="large"
-      LeftIcon={Download}
-      onclick={() => window.print()}>Save CV</Button
+    <Button variant="primary" LeftIcon={Download} onclick={() => window.print()}
+      >Save CV</Button
     >
   </div>
 </div>

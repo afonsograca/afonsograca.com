@@ -1,10 +1,14 @@
 <script lang="ts">
   import Button from '$lib/components/Button/Button.svelte'
-  import { type FieldTypeProps, FieldTypeState, style, } from '$lib/components/FieldType/FieldTypeTypes.svelte'
+  import {
+    type FieldTypeProps,
+    FieldTypeState,
+    style,
+  } from '$lib/components/FieldType/FieldTypeTypes.svelte'
   import Text from '$lib/components/Text/Text.svelte'
-  import { Typography, } from '$lib/styles/Typography'
-  import { cx, } from '$lib/styles/cva'
-  import type { InteractionMode, } from '$lib/utils/types'
+  import { Typography } from '$lib/styles/Typography'
+  import { cx } from '$lib/styles/cva'
+  import type { InteractionMode } from '$lib/utils/types'
   import Error from '~icons/iconoir/warning-circle'
   import ClearIcon from '~icons/iconoir/xmark-circle'
 
@@ -32,24 +36,33 @@
     value = ''
     props.onClearButtonClick?.()
   }
-  const background = (mode: InteractionMode, error?: string | boolean,): Props['background'] => {
+  const background = (
+    mode: InteractionMode,
+    error?: string | boolean,
+  ): Props['background'] => {
     if (error) return 'error'
     if (mode === 'readonly') return 'readonly'
     if (mode === 'disabled') return 'disabled'
     return props.background || 'default'
   }
-  const border = (mode: InteractionMode, error?: string | boolean,): Props['border'] => {
+  const border = (
+    mode: InteractionMode,
+    error?: string | boolean,
+  ): Props['border'] => {
     if (error) return 'error'
     if (mode === 'disabled') return 'disabled'
     return props.border || 'default'
   }
 </script>
 
-<div class={cx('flex flex-col gap-1', props.class,)}>
-  {#if     label}
+<div class={cx('flex flex-col gap-1', props.class)}>
+  {#if label}
     <div class="flex flex-row items-center justify-between gap-1">
-      <label for={state.id} class={Typography({ type: 'label', color: 'primary', },)}>{label}</label>
-      {@render       labelAccessory?.()}
+      <label
+        for={state.id}
+        class={Typography({ type: 'label', color: 'primary' })}>{label}</label
+      >
+      {@render labelAccessory?.()}
     </div>
   {/if}
   <div
@@ -57,29 +70,28 @@
     class={cx([
       style({
         size,
-        border: border(state.mode, props.error,),
-        background: background(state.mode, props.error,),
+        border: border(state.mode, props.error),
+        background: background(state.mode, props.error),
         class: props.containerClass,
-      },),
+      }),
       LeftIcon ? 'pl-2' : '',
-    ],)}
+    ])}
     onclick={onClick}
     {ondragenter}
     {ondragleave}
     {ondragover}
     {ondrop}
   >
-    {#if       LeftIcon}
+    {#if LeftIcon}
       <LeftIcon class="size-5 text-gray-scale-d1" />
     {/if}
-    {#if       props.prefix}
+    {#if props.prefix}
       <Text type="body" color="secondary" inline>{props.prefix}</Text>
     {/if}
-    {@render       props.children?.()}
-    {#if       state.mode === 'interactive' && props.clearButton && value}
+    {@render props.children?.()}
+    {#if state.mode === 'interactive' && props.clearButton && value}
       <Button
         variant="tertiary"
-        size="small"
         Icon={ClearIcon}
         onclick={clearContents}
         type="button"
@@ -87,18 +99,18 @@
       ></Button>
     {/if}
   </div>
-  {#if     props.helpText}
+  {#if props.helpText}
     <Text type="caption" color="tertiary">{props.helpText}</Text>
   {/if}
-  {#if     showError}
+  {#if showError}
     <div class="flex min-h-5 flex-row items-center gap-sm">
-      {#if       props.error && typeof props.error === 'string'}
+      {#if props.error && typeof props.error === 'string'}
         <div class="flex grow flex-row items-center gap-1">
           <Error class="size-4 text-red" />
           <Text type="caption" class="text-red">{props.error}</Text>
         </div>
       {/if}
-      {@render       props.bottomAccessory?.()}
+      {@render props.bottomAccessory?.()}
     </div>
   {/if}
 </div>

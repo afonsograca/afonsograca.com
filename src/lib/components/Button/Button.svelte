@@ -1,30 +1,19 @@
 <script module lang="ts">
-  const buttonSizes = {
-    size: {
-      small: '',
-      medium: '',
-      large: '',
-    },
-  }
-
-  const textType = (
-    variant?: string,
-    size?: string
-  ): TypographyProps['type'] => {
-    if (variant === 'navigation') return 'navigation'
-    if (size === 'large') return 'buttonLarge'
-    return 'button'
-  }
+  const textType = (variant?: string): TypographyProps['type'] =>
+    variant === 'navigation' ? 'navigation' : 'button'
 
   const style = cva({
-    base: 'relative active:not-disabled:translate-y-px cursor-pointer  disabled:cursor-auto rounded-lg',
+    base: ['group/button'],
     variants: {
-      ...buttonSizes,
       inline: {
         true: 'inline-block',
         false: '',
       },
-      hasAdjacentIcon: {
+      leftIcon: {
+        true: null,
+        false: null,
+      },
+      rightIcon: {
         true: null,
         false: null,
       },
@@ -32,120 +21,157 @@
         true: '',
         false: '',
       },
+      collapsible: {
+        true: null,
+        false: null,
+      },
       variant: {
         headless: null,
         primary: [
-          'not-disabled:bg-black-l1 not-disabled:bg-linear-to-b from-black-l1/0 to-white-l1/15 from-60% to-100% text-white not-disabled:shadow-button-light dark:not-disabled:shadow-button-dark',
-          'hover:not-disabled:bg-black',
-          'active:not-disabled:bg-black active:not-disabled:shadow-primary-button-active not-disabled:dark:active:bg-linear-to-t',
-          'disabled:bg-grey',
+          'not-disabled:bg-black-l1 text-white',
+          'not-disabled:shadow-primary-button hover:not-disabled:shadow-primary-button-hover',
+          'active:not-disabled:translate-y-[3px] active:not-disabled:scale-98',
+          'active:not-disabled:shadow-primary-button-active',
+          'disabled:bg-grey dark:disabled:bg-grey-d2',
         ],
         secondary: [
-          'not-disabled:bg-white-l1 not-disabled:text-black-l1 not-disabled:shadow-button-light dark:not-disabled:shadow-button-dark',
-          'hover:not-disabled:bg-white dark:hover:not-disabled:bg-grey-l2',
-          'active:not-disabled:bg-grey-l2 dark:active:not-disabled:bg-grey-l1 active:not-disabled:shadow-button-active-light dark:active:not-disabled:shadow-button-active-dark',
-          'disabled:text-white disabled:bg-grey disabled:shadow-button-primary-disabled',
+          'not-disabled:bg-white/80 text-black-l1 shadow-secondary-button',
+          'not-disabled:bg-linear-75',
+          'hover:not-disabled:shadow-secondary-button-hover',
+          'active:not-disabled:shadow-secondary-button-active',
+          'disabled:text-white disabled:bg-grey dark:disabled:bg-grey-d2 disabled:shadow-none',
         ],
         tertiary: [
           'bg-transparent',
-          'hover:not-disabled:bg-white dark:hover:not-disabled:bg-black-l1',
-          'active:not-disabled:bg-grey-l2 dark:active:not-disabled:bg-grey-d3 active:not-disabled:shadow-button-active-light dark:active:not-disabled:shadow-button-active-dark',
-          'disabled:text-grey',
+          'hover:not-disabled:bg-white dark:hover:not-disabled:bg-black-l1 hover:not-disabled:scale-102',
+          'active:not-disabled:bg-grey-l2 dark:active:not-disabled:bg-grey-d3 active:not-disabled:scale-98',
+          'sm:transition-[background,scale] sm:duration-150 sm:delay-100 sm:ease-linear',
+          'disabled:text-grey dark:disabled:text-grey-d2',
         ],
-        'tertiary-dark':
-          'bg-button-tertiary text-button-primary hover:not-disabled:bg-button-tertiary-hover/10 active:not-disabled:bg-button-tertiary-active/15 active:not-disabled:shadow-secondary-button-active  disabled:text-button-primary-disabled',
-        success:
-          'bg-button-success text-white-l1 shadow-colored-button hover:not-disabled:bg-button-success-hover active:not-disabled:bg-button-success-active active:not-disabled:shadow-colored-button-active disabled:bg-button-success-disabled',
-        destructive:
-          'bg-button-destructive text-white-l1 shadow-colored-button hover:not-disabled:bg-button-destructive-hover active:not-disabled:bg-button-destructive-active active:not-disabled:shadow-colored-button-active disabled:bg-button-destructive-disabled',
         navigation: ['sm:px-6 py-2 relative sm:text-center sm:rounded-full'],
       },
     },
     compoundVariants: [
       {
-        iconOnly: false,
-        inline: false,
-        size: 'small',
-        variant: [
-          'primary',
-          'secondary',
-          'tertiary',
-          'tertiary-dark',
-          'success',
-          'destructive',
+        variant: ['primary', 'secondary', 'tertiary', 'navigation'],
+        class:
+          'relative cursor-pointer w-fit disabled:cursor-auto rounded-full',
+      },
+      {
+        variant: ['primary', 'secondary'],
+        class: [
+          'sm:not-disabled:hover:rotate-x-25 sm:not-disabled:active:rotate-x-25',
+          'sm:transition-[transform,box-shadow,translate,scale] sm:duration-150 sm:delay-100 sm:ease-linear',
         ],
-        class: 'px-[8px] py-[4px]',
       },
       {
         iconOnly: false,
         inline: false,
-        hasAdjacentIcon: false,
-        size: ['medium', 'large'],
-        variant: [
-          'primary',
-          'secondary',
-          'tertiary',
-          'tertiary-dark',
-          'success',
-          'destructive',
-        ],
-        class: 'px-3 py-4 sm:py-2',
+        leftIcon: false,
+        rightIcon: false,
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'px-4 sm:px-3 py-3.5 sm:py-2',
       },
       {
         iconOnly: false,
         inline: false,
-        hasAdjacentIcon: true,
-        size: ['medium', 'large'],
-        variant: [
-          'primary',
-          'secondary',
-          'tertiary',
-          'tertiary-dark',
-          'success',
-          'destructive',
-        ],
-        class: 'px-3 py-3 sm:py-1',
+        leftIcon: true,
+        rightIcon: false,
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'pr-4 sm:pr-3 py-3 sm:py-1.5',
       },
       {
-        iconOnly: true,
+        iconOnly: false,
         inline: false,
-        size: 'small',
-        variant: [
-          'primary',
-          'secondary',
-          'tertiary',
-          'tertiary-dark',
-          'success',
-          'destructive',
-        ],
-        class: 'p-[2px]',
+        leftIcon: true,
+        rightIcon: false,
+        collapsible: false,
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'pl-3 sm:pl-1.5',
       },
       {
-        iconOnly: true,
-        size: 'medium',
+        iconOnly: false,
         inline: false,
-        variant: [
-          'primary',
-          'secondary',
-          'tertiary',
-          'tertiary-dark',
-          'success',
-          'destructive',
-        ],
-        class: 'p-[4px]',
+        leftIcon: true,
+        rightIcon: false,
+        collapsible: true,
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'pl-3 sm:group-hover/button:pl-1.5',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: true,
+        rightIcon: false,
+        collapsible: true,
+        variant: ['primary', 'secondary'],
+        class: 'sm:transition-[transform,box-shadow,translate,scale]',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: true,
+        rightIcon: false,
+        collapsible: true,
+        variant: 'tertiary',
+        class: 'sm:transition-[transform,background,scale]',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: false,
+        rightIcon: true,
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'pl-4 sm:pl-3 py-3 sm:py-1.5',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: false,
+        rightIcon: true,
+        collapsible: false,
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'pr-3 sm:pr-1.5',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: false,
+        rightIcon: true,
+        collapsible: true,
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'pr-3 sm:group-hover/button:pr-1.5',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: false,
+        rightIcon: true,
+        collapsible: true,
+        variant: ['primary', 'secondary'],
+        class: 'sm:transition-[transform,box-shadow,translate,scale]',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: false,
+        rightIcon: true,
+        collapsible: true,
+        variant: 'tertiary',
+        class: 'sm:transition-[transform,background,scale]',
+      },
+      {
+        iconOnly: false,
+        inline: false,
+        leftIcon: true,
+        rightIcon: true,
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'px-3 sm:px-1.5 py-3 sm:py-1.5',
       },
       {
         iconOnly: true,
-        size: 'large',
-        variant: [
-          'primary',
-          'secondary',
-          'tertiary',
-          'tertiary-dark',
-          'success',
-          'destructive',
-        ],
-        class: 'p-[6px]',
+        variant: ['primary', 'secondary', 'tertiary'],
+        class: 'p-3 sm:p-1.5',
       },
       {
         inline: false,
@@ -163,71 +189,33 @@
       },
       {
         inline: true,
-        hasAdjacentIcon: true,
+        leftIcon: true,
         class: 'align-middle',
       },
       {
         inline: true,
-        hasAdjacentIcon: false,
+        rightIcon: true,
+        class: 'align-middle',
+      },
+      {
+        inline: true,
+        leftIcon: false,
+        rightIcon: false,
         class: 'align-baseline',
       },
     ],
     defaultVariants: {
-      size: 'medium',
       iconOnly: false,
       inline: false,
-      hasAdjacentIcon: false,
-    },
-  })
-  const iconStyling = cva({
-    base: 'size-4 m-0.5 shrink-0',
-    variants: {
-      ...buttonSizes,
-      position: {
-        left: '',
-        right: '',
-      },
-      inline: {
-        true: null,
-        false: null,
-      },
-    },
-    compoundVariants: [
-      {
-        position: 'left',
-        inline: false,
-        size: 'small',
-        class: 'ml-[-4px]',
-      },
-      {
-        position: 'left',
-        inline: false,
-        size: ['medium', 'large'],
-        class: 'ml-[-6px]',
-      },
-      {
-        position: 'right',
-        inline: false,
-        size: 'small',
-        class: 'mr-[-4px]',
-      },
-      {
-        position: 'right',
-        inline: false,
-        size: ['medium', 'large'],
-        class: 'mr-[-6px]',
-      },
-    ],
-    defaultVariants: {
-      size: 'medium',
-      inline: false,
+      leftIcon: false,
+      rightIcon: false,
     },
   })
 
   const contentsStyle = cva({
     variants: {
       style: {
-        default: 'flex-row gap-0.5',
+        default: 'flex-row',
         headless: '',
       },
       display: {
@@ -244,6 +232,14 @@
         true: 'items-center-safe',
         false: 'items-baseline',
       },
+      collapsible: {
+        true: [
+          'gap-0.5 sm:gap-0',
+          'sm:group-hover/button:gap-0.5',
+          'sm:transition-[gap] duration-150 delay-100 ease-linear',
+        ],
+        false: 'gap-0.5',
+      },
     },
     defaultVariants: {
       style: 'default',
@@ -258,7 +254,7 @@
 
   export interface ButtonStyle
     extends HTMLButtonElement,
-      Omit<StyleProps, 'variant'>,
+      Omit<StyleProps, 'variant' | 'leftIcon' | 'rightIcon' | 'collapsible'>,
       Required<Pick<StyleProps, 'variant'>> {}
 
   interface BaseProps
@@ -275,6 +271,7 @@
     loadingTooltip?: string | undefined
     openInNewTab?: boolean
     ariaExpanded?: boolean
+    collapsible?: boolean
     ariaCurrent?:
       | boolean
       | 'page'
@@ -331,7 +328,6 @@
   let {
     variant,
     type = 'submit',
-    size = 'medium',
     display,
     loading = false,
     Icon,
@@ -345,6 +341,7 @@
     ariaCurrent = undefined,
     align,
     external,
+    collapsible = true,
     ...props
   }: Props = $props()
 
@@ -372,6 +369,11 @@
       ...(relationships.length > 0 ? { rel: relationships.join(' ') } : {}),
     }
   })
+  let hasAdjacentIcon = $derived.by(() => !!LeftIcon || !!RightIcon)
+  let canCollapse = $derived.by(() => {
+    if (Icon || !collapsible) return false
+    return hasAdjacentIcon
+  })
 </script>
 
 <svelte:element
@@ -381,12 +383,13 @@
   class={cx(
     style({
       variant,
-      size,
       inline: display === 'inline',
-      hasAdjacentIcon: !!LeftIcon || !!RightIcon,
+      leftIcon: !!LeftIcon,
+      rightIcon: !!RightIcon,
       iconOnly: Icon ? true : false,
+      collapsible: canCollapse,
       class: props.class,
-    })
+    }),
   )}
   title={tooltip}
   {...linkRelatedProps}
@@ -406,39 +409,57 @@
     <svelte:element
       this={contentsElement}
       class={contentsStyle({
-        style: variant !== 'headless' ? 'default' : 'headless',
+        style: variant === 'headless' ? 'headless' : 'default',
         ...(display ? { display } : {}),
         ...(align ? { align } : {}),
-        hasAdjacentIcon: !!LeftIcon || !!RightIcon,
+        hasAdjacentIcon,
+        collapsible: canCollapse,
       })}
       class:invisible={loading}
     >
       {#if LeftIcon}
-        <LeftIcon
-          class={iconStyling({
-            position: 'left',
-            size,
-            inline: display === 'inline',
-          })}
-        ></LeftIcon>
+        <LeftIcon class="size-4 m-0.5 shrink-0"></LeftIcon>
       {/if}
       {#if display === 'inline'}
-        <span>{@render props.children?.()}</span>
+        <span class="whitespace-nowrap">{@render props.children?.()}</span>
       {:else if display === 'contents'}
         {@render props.children?.()}
       {:else}
-        <Text type={textType(variant, size)} color="unstyled">
-          {@render props.children?.()}
-        </Text>
+        {#snippet label()}
+          <Text
+            type={textType(variant)}
+            color="unstyled"
+            class={[
+              'whitespace-nowrap',
+              canCollapse ? 'sm:overflow-hidden' : '',
+            ]}
+          >
+            {@render props.children?.()}
+          </Text>
+        {/snippet}
+        {#if canCollapse}
+          <div
+            class={[
+              'sm:grid sm:grid-cols-[0fr] sm:overflow-hidden sm:group-hover/button:grid-cols-[1fr]',
+              'sm:transition-[grid-template-columns] duration-150 delay-100 ease-linear',
+            ]}
+          >
+            {@render label()}
+          </div>
+        {:else}
+          {@render label()}
+        {/if}
+        <div
+          class={canCollapse ?
+            [
+              'sm:grid sm:grid-cols-[0fr] sm:overflow-hidden sm:group-hover/button:grid-cols-[1fr]',
+              'sm:transition-[grid-template-columns] duration-150 delay-100 ease-linear',
+            ]
+          : []}
+        ></div>
       {/if}
       {#if RightIcon}
-        <RightIcon
-          class={iconStyling({
-            position: 'right',
-            size,
-            inline: display === 'inline',
-          })}
-        ></RightIcon>
+        <RightIcon class="size-4 m-0.5 shrink-0"></RightIcon>
       {/if}
     </svelte:element>
   {/if}

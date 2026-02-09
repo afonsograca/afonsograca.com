@@ -65,15 +65,20 @@
         href="https://www.linkedin.com/in/afonsograca/"
         openInNewTab
         external
-      >
-        <Linkedin class="size-5"></Linkedin>
-      </Link>
-      <Link href="https://github.com/afonsograca" openInNewTab external>
-        <Github class="size-5"></Github>
-      </Link>
-      <Link href="https://x.com/AfonsoGraca" openInNewTab external>
-        <Twitter class="size-5"></Twitter>
-      </Link>
+        Icon={Linkedin}
+      ></Link>
+      <Link
+        href="https://github.com/afonsograca"
+        openInNewTab
+        external
+        Icon={Github}
+      ></Link>
+      <Link
+        href="https://x.com/AfonsoGraca"
+        openInNewTab
+        external
+        Icon={Twitter}
+      ></Link>
     </div>
   </footer>
 </div>
