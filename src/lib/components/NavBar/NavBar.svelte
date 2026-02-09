@@ -74,7 +74,7 @@
     <div
       class={[
         'hidden sm:block',
-        'sm:absolute sm:inset-0 sm:pointer-events-none sm:rounded-[inherit] sm:border sm:border-solid sm:-z-10',
+        'sm:absolute sm:inset-0 sm:pointer-events-none sm:rounded-inherit sm:border sm:border-solid sm:-z-10',
         'sm:bg-surface/[calc(var(--nav-bar-pseudo-position-lerp)*10%)]',
         'sm:border-border/[calc(var(--nav-bar-pseudo-position-lerp)*15%)]',
         'sm:shadow-nav-bar-before',
@@ -85,12 +85,12 @@
     <div
       class={[
         'hidden sm:block sm:isolate',
-        'sm:absolute sm:inset-0 sm:pointer-events-none sm:rounded-[inherit] sm:z-10',
+        'sm:absolute sm:inset-0 sm:pointer-events-none sm:rounded-inherit sm:z-10',
       ]}
     >
       <div
         class={[
-          'size-full rounded-[inherit]',
+          'size-full rounded-inherit',
           'dark:sm:mix-blend-screen',
           'sm:shadow-nav-bar-after',
           'sm:opacity-[calc(var(--nav-bar-pseudo-position-lerp)*0.55)] dark:sm:opacity-[calc(var(--nav-bar-pseudo-position-lerp)*0.9)]',
