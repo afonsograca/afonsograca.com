@@ -1,11 +1,9 @@
 <script lang="ts">
   import Text from '$lib/components/Text/Text.svelte'
-  import type { App } from '$app/types'
 
   interface Props {
     status?: number
     message?: string
-    body?: App.Error
   }
 
   let { status = undefined, message = undefined }: Props = $props()

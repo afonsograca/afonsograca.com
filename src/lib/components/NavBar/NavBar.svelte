@@ -59,7 +59,7 @@
     class={[
       // Smooth interpolation of the nav bar's properties
       shouldAnimate ?
-        'sm:transition-[--nav-bar-scroll-position-lerp,--nav-bar-pseudo-position-lerp] sm:duration-150 sm:ease-linear'
+        'sm:transition-[--nav-bar-scroll-position-lerp,--nav-bar-pseudo-position-lerp] sm:delay-100 sm:duration-150 sm:ease-linear'
       : '',
 
       // Element

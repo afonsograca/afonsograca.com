@@ -15,7 +15,7 @@ export const copy: ProjectDetails = {
 
   At the time, the design team on both the POS and Customer View apps wanted the QR codes to look like the ones created for branding at Shopify, with rounded detection markers, round pattern styling and a rounded border on the logo. None of the existing libraries offered this level of customization, while still being performant, as we were generating the QR codes on the fly, so I decided to build my own, in my spare time. 
 
-  ![DifferentQR code styles](/images/projects/qrcode/qrcode.gif)
+  ![Different QR code styles](/images/projects/qrcode/qrcode.gif)
 
   ## Features
   - Custom colors and background colors
