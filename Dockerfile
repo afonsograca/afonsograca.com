@@ -1,6 +1,6 @@
 # Based on https://github.com/denoland/deno_docker/blob/main/alpine.dockerfile
 # Build stage
-ARG DENO_VERSION=2.6.3
+ARG DENO_VERSION=2.6.9
 ARG BIN_IMAGE=denoland/deno:bin-${DENO_VERSION}
 FROM ${BIN_IMAGE} AS bin
 
@@ -55,4 +55,4 @@ USER deno
 EXPOSE 8080
 
 ENTRYPOINT ["/bin/deno"]
-CMD ["run", "--allow-net", "--allow-env", "--allow-read", "./build/index.js"]
+CMD ["run", "--unstable-bare-node-builtins", "--allow-sys", "--allow-net", "--allow-env", "--allow-read", "./build/index.js"]

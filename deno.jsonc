@@ -1,7 +1,7 @@
 {
   "nodeModulesDir": "auto",
   "tasks": {
-    "build": "deno run --allow-env --allow-sys --allow-read --allow-write --allow-ffi --allow-run vite build",
+    "build": "deno run --allow-env --allow-sys --allow-read --allow-write --allow-ffi --allow-net --allow-run vite build",
     "check": {
       "command": "deno run --allow-env --allow-sys --allow-read --allow-ffi svelte-check --tsconfig ./tsconfig.json",
       "dependencies": ["prepare"]
@@ -22,12 +22,12 @@
     }
   },
   "imports": {
+    "@deno/svelte-adapter": "https://raw.githubusercontent.com/afonsograca/svelte-adapter/refs/heads/published/dist/index.js", // dev
     "@deno/vite-plugin": "npm:@deno/vite-plugin@^1.0.6",
     "@eslint/js": "npm:@eslint/js@^10.0.1", // dev
     "@iconify-json/iconoir": "npm:@iconify-json/iconoir@^1.2.10", // dev
     "@playwright/test": "npm:@playwright/test@^1.58.2", // dev
     "@sentry/sveltekit": "npm:@sentry/sveltekit@^10.38.0",
-    "@sveltejs/adapter-node": "npm:@sveltejs/adapter-node@^5.5.2",
     "@sveltejs/enhanced-img": "npm:@sveltejs/enhanced-img@^0.10.0",
     "@sveltejs/kit": "npm:@sveltejs/kit@^2.50.2", // dev
     "@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@^6.2.4", // dev
@@ -35,16 +35,16 @@
     "arktype": "npm:arktype@^2.1.29",
     "cva": "npm:cva@^1.0.0-beta.4",
     "eslint": "npm:eslint@^10.0.0", // dev
-    "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.14.0", // dev
+    "eslint-plugin-svelte": "npm:eslint-plugin-svelte@^3.15.0", // dev
     "globals": "npm:globals@^17.3.0",
     "marked": "npm:marked@^17.0.1",
-    "resend": "npm:resend@^6.9.1",
-    "svelte": "npm:svelte@^5.50.0", // dev
+    "resend": "npm:resend@^6.9.2",
+    "svelte": "npm:svelte@^5.50.1", // dev
     "svelte-check": "npm:svelte-check@^4.3.6", // dev
     "svelte-eslint-parser": "npm:svelte-eslint-parser@^1.4.1", // dev
     "tailwind-merge": "npm:tailwind-merge@^3.4.0",
     "tailwindcss": "npm:tailwindcss@^4.1.18", // dev
-    "typescript-eslint": "npm:typescript-eslint@^8.54.0", // dev
+    "typescript-eslint": "npm:typescript-eslint@^8.55.0", // dev
     "unplugin-icons": "npm:unplugin-icons@^23.0.1", // dev
     "vite": "npm:vite@^7.3.1" // dev
   },
