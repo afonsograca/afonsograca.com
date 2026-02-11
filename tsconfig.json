@@ -13,8 +13,8 @@
     "moduleResolution": "bundler",
     "lib": [
       "esnext",
-      "DOM",
-      "DOM.Iterable",
+      "dom",
+      "dom.iterable",
       "deno.ns"
     ]
   },

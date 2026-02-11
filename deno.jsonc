@@ -1,9 +1,12 @@
 {
   "nodeModulesDir": "auto",
   "tasks": {
-    "build": "deno run --allow-env --allow-sys --allow-read --allow-write --allow-ffi --allow-net --allow-run vite build",
+    "build": {
+      "command": "deno run --allow-env --allow-sys --allow-read --allow-write --allow-ffi --allow-net --allow-run vite build",
+      "dependencies": ["prepare"]
+    },
     "check": {
-      "command": "deno run --allow-env --allow-sys --allow-read --allow-ffi svelte-check --tsconfig ./tsconfig.json",
+      "command": "deno run --allow-env --allow-sys --allow-read --allow-ffi svelte-check --tsconfig ./tsconfig.svelte-check.json",
       "dependencies": ["prepare"]
     },
     "check:watch": {
@@ -32,6 +35,7 @@
     "@sveltejs/kit": "npm:@sveltejs/kit@^2.50.2", // dev
     "@sveltejs/vite-plugin-svelte": "npm:@sveltejs/vite-plugin-svelte@^6.2.4", // dev
     "@tailwindcss/vite": "npm:@tailwindcss/vite@^4.1.18", // dev
+    "@types/deno": "npm:@types/deno@^2.5.0", // dev
     "arktype": "npm:arktype@^2.1.29",
     "cva": "npm:cva@^1.0.0-beta.4",
     "eslint": "npm:eslint@^10.0.0", // dev
