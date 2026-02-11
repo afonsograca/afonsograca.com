@@ -25,7 +25,7 @@
     }
   },
   "imports": {
-    "@deno/svelte-adapter": "https://raw.githubusercontent.com/afonsograca/svelte-adapter/refs/heads/published/dist/index.js", // dev
+    "@deno/svelte-adapter": "npm:@afonsograca/svelte-adapter@^0.0.5",
     "@deno/vite-plugin": "npm:@deno/vite-plugin@^1.0.6",
     "@eslint/js": "npm:@eslint/js@^10.0.1", // dev
     "@iconify-json/iconoir": "npm:@iconify-json/iconoir@^1.2.10", // dev
